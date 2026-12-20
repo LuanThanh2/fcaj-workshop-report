@@ -8,6 +8,8 @@ aliases:
   - "/3-blogstranslated/3.1-blog1/"
 ---
 
+[View the post in AWS Study Group VN](https://www.facebook.com/groups/660548818043427/posts/2376810173083941/) · [Photo on Facebook](https://www.facebook.com/photo?fbid=1737262281148239&set=gm.2376810173083941&idorvanity=660548818043427&locale=vi_VN)
+
 ## Why does a serverless solution still need EC2?
 
 One detail in [Nir Mashkowski’s AWS Database Blog article](https://aws.amazon.com/blogs/database/the-serverless-way-integrating-amazon-elasticache-with-other-aws-services/) caught my attention. The diagram puts an EC2 instance between Amazon ElastiCache and AWS Lambda. If Lambda writes the data to DynamoDB, what does EC2 do?

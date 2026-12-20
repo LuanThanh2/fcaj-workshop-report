@@ -13,4 +13,4 @@ aliases:
 
 Vì sao giải pháp serverless của AWS vẫn dùng EC2? Bài viết giải thích cách chương trình Go nhận thông báo từ Redis, gọi Lambda để ghi vào DynamoDB và điều gì xảy ra khi cùng một khóa thay đổi nhiều lần.
 
-[Đọc bài viết](3.1-Blog1/_index.vi.md) · [Bài gốc trên AWS Database Blog](https://aws.amazon.com/vi/blogs/database/the-serverless-way-integrating-amazon-elasticache-with-other-aws-services/)
+[Đọc bài viết](3.1-Blog1/_index.vi.md) · [Bài đăng trên Facebook](https://www.facebook.com/groups/660548818043427/posts/2376810173083941/) · [Bài gốc trên AWS Database Blog](https://aws.amazon.com/vi/blogs/database/the-serverless-way-integrating-amazon-elasticache-with-other-aws-services/)

@@ -8,6 +8,8 @@ aliases:
   - "/3-blogstranslated/3.1-blog1/"
 ---
 
+[Xem bài đăng trong nhóm AWS Study Group VN](https://www.facebook.com/groups/660548818043427/posts/2376810173083941/) · [Ảnh trên Facebook](https://www.facebook.com/photo?fbid=1737262281148239&set=gm.2376810173083941&idorvanity=660548818043427&locale=vi_VN)
+
 ## Vì sao một giải pháp serverless vẫn cần EC2?
 
 Khi đọc [bài viết của Nir Mashkowski trên AWS Database Blog](https://aws.amazon.com/vi/blogs/database/the-serverless-way-integrating-amazon-elasticache-with-other-aws-services/), mình chú ý đến một chi tiết trong sơ đồ. Giữa Amazon ElastiCache và AWS Lambda có một máy EC2. Nếu Lambda đã đảm nhiệm việc ghi dữ liệu vào DynamoDB, máy EC2 còn làm gì?
