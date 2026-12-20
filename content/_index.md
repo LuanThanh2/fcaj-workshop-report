@@ -1,44 +1,47 @@
 ---
 title: "Internship Report"
-date: 2024-01-01
+date: 2026-10-01
 weight: 1
 chapter: false
 ---
 
-    
 # Internship Report
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+## Deploying a Microservices Application on Amazon EKS
 
-### Student Information:
-&emsp; **Full Name:** Nguyen Van A
+This project uses the AWS Retail Store sample application to demonstrate how to deploy five services on Amazon EKS. Terraform manages the AWS infrastructure. Kubernetes manages the version and configuration of each service. The report shows how the services communicate, access data and process a test order.
 
-&emsp; **Phone Number:** 0989888999 
+[Architecture and costs](2-proposal/) · [Run the workshop](5-workshop/) · [Review the test results](5-workshop/5.7-verify/)
 
-&emsp; **Email:** Anguyenvan@gmail.com
+### Student information
 
-&emsp; **University:** Ho Chi Minh City University of Technology and Education
+<div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start;margin:1.2rem 0 1.6rem">
+<div style="width:168px;max-width:100%;border-radius:6px;overflow:hidden">
 
-&emsp; **Major:** Information Technology
+![Võ Đàm Thành Luân](../static/images/avatar.jpg)
 
-&emsp; **Class:** AWS082025
+</div>
+<dl style="flex:1 1 320px;margin:0;overflow-wrap:anywhere">
+<dt style="font-size:.88em;font-weight:600;color:#465b70">Full Name</dt><dd style="margin:0 0 .46rem 0">Võ Đàm Thành Luân</dd>
+<dt style="font-size:.88em;font-weight:600;color:#465b70">University</dt><dd style="margin:0 0 .46rem 0">Ho Chi Minh City University of Technology and Engineering</dd>
+<dt style="font-size:.88em;font-weight:600;color:#465b70">Major</dt><dd style="margin:0 0 .46rem 0">Information Security</dd>
+<dt style="font-size:.88em;font-weight:600;color:#465b70">Class</dt><dd style="margin:0 0 .46rem 0">22162A</dd>
+<dt style="font-size:.88em;font-weight:600;color:#465b70">Internship Company</dt><dd style="margin:0 0 .46rem 0">Amazon Web Services Viet Nam Company Limited</dd>
+<dt style="font-size:.88em;font-weight:600;color:#465b70">Internship Position</dt><dd style="margin:0 0 .46rem 0">Workforce Bootcamp - First Cloud AI Journey</dd>
+<dt style="font-size:.88em;font-weight:600;color:#465b70">Internship Duration</dt><dd style="margin:0 0 .46rem 0">From 01/10/2026 to 31/12/2026</dd>
+<dt style="font-size:.88em;font-weight:600;color:#465b70">Email</dt><dd style="margin:0 0 .46rem 0">thanhluanvodam7@gmail.com</dd>
+<dt style="font-size:.88em;font-weight:600;color:#465b70">Phone Number</dt><dd style="margin:0 0 .46rem 0">0866473785</dd>
+</dl>
+</div>
 
-&emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
+### Report contents
 
-&emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
+1. [Worklog](1-worklog/) covers twelve weeks from October 1 through December 19.
+2. [Proposal](2-proposal/) presents the problem, design, budget and risks.
+3. [Technical blog](3-blogsposted/) examines how a Go listener and AWS Lambda transfer data from ElastiCache for Redis to DynamoDB.
+4. [Events attended](4-eventparticipated/).
+5. [Workshop](5-workshop/) includes eight steps from preparation through cleanup.
+6. [Self-evaluation](6-self-evaluation/) reflects on the lab.
+7. [Experience and feedback](7-feedback/) discusses learning and improvements.
 
-&emsp; **Internship Duration:** From 12/08/2025 to 12/11/2025
-
-![Your profile picture](/images/avatar.png)
-
-### Report Content
-
-1.  [Worklog](1-Worklog/)
-2.  [Proposal](2-Proposal/)
-3.  [BlogsPosted](3-BlogsPosted/)
-4.  [Events Participated](4-EventParticipated/)
-5.  [Workshop](5-Workshop/)
-6.  [Self-evaluation](6-Self-evaluation/)
-7.  [Sharing and Feedback](7-Feedback/)
+**Scope as of December 20, 2026.** Terraform manages the infrastructure in stages 01–04. Stage 05 deploys five Kubernetes services using prebuilt `1.3.0` images from Amazon ECR Public. Building images and automating releases remain future work.

@@ -1,39 +1,44 @@
 ---
 title: "Worklog"
-date: 2024-01-01
+date: 2026-10-01
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+### Deploying Retail Store on Amazon EKS with Terraform
 
-**On this page**, you will need to introduce your worklog. **How** did you complete it? How many weeks did you take to complete the program? **What** did you do in those weeks?
+This worklog covers 12 weeks from **1 October to 19 December 2026**. I started with AWS accounts, networking and storage. I then used Terraform to provision infrastructure and Kubernetes manifests to deploy the first part of the Retail Store application.
 
-Typically, and as a standard, a worklog is carried out over about 3 months (throughout the internship period) with weekly contents as follows:
+I reconstructed the weekly schedule from study notes and project files. From week 2 onward, dates for individual study sessions are approximate.
 
-**Week 1:** [Getting familiar with AWS and basic AWS services](1.1-week1/)
+### Weekly worklog
 
-**Week 2:** [Doing task A...](1.2-week2/)
+| Week | Period | Focus |
+| :--: | :-- | :-- |
+| 1 | 01/10 – 05/10 | [Getting started with AWS, the AWS CLI and Amazon EC2](1.1-week1/) |
+| 2 | 06/10 – 11/10 | [Identifying the AWS account, Region and permissions](1.2-week2/) |
+| 3 | 12/10 – 18/10 | [Planning subnets and tracing routes in Amazon VPC](1.3-week3/) |
+| 4 | 19/10 – 25/10 | [Protecting Amazon S3 objects and understanding Terraform state](1.4-week4/) |
+| 5 | 26/10 – 01/11 | [Choosing data services for the shopping flow](1.5-week5/) |
+| 6 | 02/11 – 08/11 | [From Retail Store source code to a running container](1.6-week6/) |
+| 7 | 09/11 – 15/11 | [Following a request through Kubernetes](1.7-week7/) |
+| 8 | 16/11 – 22/11 | [Designing an Amazon EKS cluster for the lab](1.8-week8/) |
+| 9 | 23/11 – 29/11 | [Organizing infrastructure code with Terraform](1.9-week9/) |
+| 10 | 30/11 – 06/12 | [Planning the five stages of the Retail Store deployment](1.10-week10/) |
+| 11 | 07/12 – 13/12 | [Parts 01–02 · Storing state in S3 and deploying the VPC](1.11-week11/) |
+| 12 | 14/12 – 19/12 | [Parts 03–05 · Provisioning EKS, configuring data services and deploying the UI](1.12-week12/) |
 
-**Week 3:** [Doing task B...](1.3-week3/)
+### Project status on 19 December
 
-**Week 4:** [Doing task C...](1.4-week4/)
+| Part | Result |
+| :-- | :-- |
+| 01 · S3 | Separate Terraform state keys, object versioning and S3 locking. |
+| 02 · VPC | Three public and three private subnets across three Availability Zones, with gateway endpoints for S3 and DynamoDB. |
+| 03 · EKS | A cluster with On-Demand and Spot node groups, Pod Identity and add-ons for load balancing, storage and secrets. |
+| 04 · Data services | RDS for MySQL and PostgreSQL, DynamoDB, ElastiCache for Redis and SQS. |
+| 05 · Retail Store | Two SecretProviderClass definitions and the UI resources in the default namespace. |
 
-**Week 5:** [Doing task D...](1.5-week5/)
+### References
 
-**Week 6:** [Doing task E...](1.6-week6/)
-
-**Week 7:** [Doing task G...](1.7-week7/)
-
-**Week 8:** [Doing task H...](1.8-week8/)
-
-**Week 9:** [Doing task I...](1.9-week9/)
-
-**Week 10:** [Doing task L...](1.10-week10/)
-
-**Week 11:** [Doing task M...](1.11-week11/)
-
-**Week 12:** [Doing task N...](1.12-week12/)
+- [Ultimate DevOps Real-World Project Implementation AWS Cloud](https://ifg.udemy.com/course/aws-eks-kubernetes-karpenter-devops-production/learn/lecture/54201479#overview) – Udemy course.

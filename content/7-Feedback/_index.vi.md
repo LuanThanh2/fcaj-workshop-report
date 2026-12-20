@@ -1,44 +1,35 @@
 ---
-title: "Chia sẻ, đóng góp ý kiến"
-date: 2024-01-01
+title: "Chia sẻ và góp ý"
+date: 2026-12-20T00:00:00+07:00
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
->Tại đây bạn có thể tự do đóng góp ý kiến cá nhân về những trải nghiệm khi tham gia chương trình First Cloud AI Journey, giúp team FCAJ cải thiện những vấn đề còn thiếu sót dựa trên các hạng mục sau:
+## Một câu hỏi em muốn giữ lại sau kỳ thực tập
 
-### Đánh giá chung
+**Vì sao Security Group của MySQL lại tham chiếu Security Group của EKS?**
 
-**1. Môi trường làm việc**  
-Môi trường làm việc rất thân thiện và cởi mở. Các thành viên trong FCAJ luôn sẵn sàng hỗ trợ khi mình gặp khó khăn, kể cả ngoài giờ làm việc. Không gian làm việc gọn gàng, thoải mái, giúp mình tập trung tốt hơn. Tuy nhiên, mình nghĩ có thể bổ sung thêm một số buổi giao lưu hoặc team bonding để mọi người hiểu nhau hơn.
+Khi làm bài 04, em từng muốn điền thẳng tên EC2 hoặc VPC vào quy tắc cho MySQL. Hai dòng `security_group_id` và `referenced_security_group_id` trông gần giống nhau. Chỉ đến khi mở phần Inbound rules và xác định bên nào nhận kết nối, em mới có cách đọc dễ nhớ. Em đang sửa quy tắc của MySQL. Nguồn được phép là các giao diện mạng mang nhóm bảo mật đã chỉ định, ở cổng TCP 3306.
 
-**2. Sự hỗ trợ của mentor / team admin**  
-Mentor hướng dẫn rất chi tiết, giải thích rõ ràng khi mình chưa hiểu và luôn khuyến khích mình đặt câu hỏi. Team admin hỗ trợ các thủ tục, tài liệu và tạo điều kiện để mình làm việc thuận lợi. Mình đánh giá cao việc mentor cho phép mình thử và tự xử lý vấn đề thay vì chỉ đưa đáp án.
+Từ đó, mỗi khi ứng dụng không kết nối được, em tách vấn đề thành ba câu hỏi. Có đường mạng tới đích chưa? Nguồn nào được phép kết nối? Ứng dụng lấy thông tin đăng nhập ở đâu? Với một sinh viên An toàn thông tin, việc nhìn thấy cả ba câu hỏi trong cùng một lần triển khai rất hữu ích.
 
-**3. Sự phù hợp giữa công việc và chuyên ngành học**  
-Công việc mình được giao phù hợp với kiến thức mình đã học ở trường, đồng thời mở rộng thêm những mảng mới mà mình chưa từng được tiếp cận. Nhờ vậy, mình vừa củng cố kiến thức nền tảng, vừa học thêm kỹ năng thực tế.
+### Cách học phù hợp với em
 
-**4. Cơ hội học hỏi & phát triển kỹ năng**  
-Trong quá trình thực tập, mình học được nhiều kỹ năng mới như sử dụng công cụ quản lý dự án, kỹ năng làm việc nhóm, và cả cách giao tiếp chuyên nghiệp trong môi trường công ty. Mentor cũng chia sẻ nhiều kinh nghiệm thực tế giúp mình định hướng tốt hơn cho sự nghiệp.
+Em thích tự sửa một đoạn Terraform, xem `plan`, rồi mở AWS Console hoặc K9s để tìm đúng thay đổi đó. Có lần em chưa tạo route table mà Console đã hiện một bảng. Lần khác, cả ba node đều Ready nhưng cụm chỉ còn hai chỗ cho Pod. Những lúc kết quả khác với dự đoán là lúc em có câu hỏi cụ thể để tìm hiểu tiếp.
 
-**5. Văn hóa & tinh thần đồng đội**  
-Văn hóa công ty rất tích cực: mọi người tôn trọng lẫn nhau, làm việc nghiêm túc nhưng vẫn vui vẻ. Khi có dự án gấp, mọi người cùng nhau cố gắng, hỗ trợ không phân biệt vị trí. Điều này giúp mình cảm thấy mình là một phần của tập thể, dù chỉ là thực tập sinh.
+Điều em hài lòng nhất về phần thực hành là cuối cùng có thể tự mở cửa hàng, chọn sản phẩm và kiểm tra được mã đơn phía sau giao diện. Em cũng nhìn rõ phần còn thiếu trong kế hoạch ban đầu. Đến mốc này, dự án đã đi từ hạ tầng đến ứng dụng chạy trên EKS. Việc tự build image, kiểm thử và phát hành qua pipeline vẫn là phần em muốn học tiếp.
 
-**6. Chính sách / phúc lợi cho thực tập sinh**  
-Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi đào tạo nội bộ là một điểm cộng lớn.
+### Ba góp ý cho chương trình
 
+1. **Để người học dự đoán trước khi bấm Apply.** Ví dụ, sau khi thêm ba subnet, mỗi bạn vẽ nhanh route table mà mình nghĩ sẽ thấy. Mentor có thể dùng ngay chỗ khác biệt với Console để giải thích.
+2. **Có một buổi dành cho việc dựng lại môi trường.** Một nhóm ghi các đầu ra EKS và RDS, nhóm khác dùng tài liệu để kết nối lại. Khi kubeconfig hoặc ConfigMap còn địa chỉ cũ, hai bên sẽ biết tài liệu bàn giao thiếu gì. Nếu ngân sách hạn chế, có thể dùng log đã che thông tin.
+3. **Đưa phần dọn tài nguyên vào buổi đầu.** Một bảng nhỏ ghi dịch vụ nào tiếp tục tính phí, ai kiểm tra, cần giữ dữ liệu gì và kiểm tra ở đâu sẽ giúp sinh viên chủ động hơn. Em muốn có hướng dẫn về ngân sách thực hành và cách liên hệ hỗ trợ khi gặp giới hạn quyền ngay từ lúc nhận tài khoản.
 
-### Một số câu hỏi khác
-- Điều bạn **hài lòng nhất** trong thời gian thực tập?  
-- Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
-- Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
+Nếu chỉ chọn một cải tiến, em ưu tiên buổi dựng lại môi trường. Mất kết nối K9s sau khi tạo lại cụm cùng tên là tình huống em nhớ nhất. Để hỗ trợ từ xa, em thấy một mẫu báo lỗi gồm mục tiêu, lệnh đã chạy, kết quả mong đợi và vài dòng lỗi đã ẩn thông tin sẽ giúp mentor và người học trao đổi dễ hơn.
 
+### Em sẽ giới thiệu chương trình cho ai?
 
-### Đề xuất & mong muốn
-- Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập?  
-- Bạn có muốn tiếp tục chương trình này trong tương lai?
-- Góp ý khác (tự do chia sẻ):
+Em sẽ giới thiệu phần thực hành cho những bạn muốn biết một yêu cầu từ trình duyệt đi qua mạng, ứng dụng và dữ liệu ra sao. Lời khuyên của em là bắt đầu với một luồng mua hàng nhỏ, dành thời gian kiểm tra sau mỗi bước và đặt giới hạn chi phí trước khi tạo tài nguyên. Nếu có cơ hội tiếp tục, em muốn dùng chính cửa hàng này để tập triển khai một bản mới và quay lại bản cũ khi kiểm thử thất bại.
+
+[Quay lại Workshop](../5-workshop/) · [Xem phần tự đánh giá](../6-self-evaluation/)

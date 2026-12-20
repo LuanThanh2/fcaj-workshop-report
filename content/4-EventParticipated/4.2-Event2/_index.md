@@ -1,126 +1,61 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-10-24T09:00:00+07:00
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+## Event report on the First Cloud AI Journey (FCAJ) Meetup
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+On **Saturday, October 24, 2026**, I attended the First Cloud AI Journey meetup on the 26th floor of Bitexco Financial Tower in Ho Chi Minh City. The event ran from **9 a.m. to noon** and featured five sessions on AWS and AI agents.
 
-### Event Objectives
+### Event objectives
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Learn how to build an AI contact center that can hold a conversation in Vietnamese.
+- Explore how teams share resources across AWS accounts and review application security before deployment.
+- Understand how teams run AI agents, manage conversation context and use AI in software development.
 
-### Speakers
+### Highlights
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+1. **Hear, Think, Speak – Building a Vietnamese Voice-AI Contact Center on AWS**
 
-### Key Highlights
+   - **Kiệt Trần** (Revve AI) presented the architecture of an AI contact center on AWS. One of the team's goals was to bring response latency down to about **1.8 seconds** to make conversations feel more natural.
+   - In the live demo, the AI placed a phone call and conducted an initial screening interview in Vietnamese for a Cloud Engineer position.
 
-#### Identifying the drawbacks of legacy application architecture
+2. **AWS Resource Access Manager**
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+   - **Long Huỳnh** (Styl Solution) showed how teams use [AWS RAM](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html) to share resources across accounts in AWS Organizations. Sharing network resources can simplify central management and reduce the cost of duplicate infrastructure.
+   - He also explained how IAM policies interact with [service control policies (SCPs)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html). An SCP can restrict an action in a member account even when an IAM policy allows it.
 
-#### Transitioning to modern application architecture – Microservices
+3. **AWS Pentest with AWS Continuum and AWS Security Agent**
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+   - **Thịnh Nguyễn** (Styl Solution) walked through how teams review Terraform code and see security findings directly in GitHub pull requests or GitLab merge requests.
+   - He also discussed using [AWS Security Agent](https://docs.aws.amazon.com/securityagent/latest/userguide/what-is.html) for automated penetration testing in system integration testing (SIT) or user acceptance testing (UAT) environments before a production release.
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+4. **Amazon Bedrock AgentCore**
 
-#### Domain-Driven Design (DDD)
+   - **Xuân An** (Lead, AWS Student Builder Group HCMUTE) introduced [AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) and explained how microVMs isolate individual agent sessions. He also discussed EC2 Spot in the context of operating costs.
+   - In [AgentCore Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html), short-term memory records exchanges within a session. Long-term memory processes information in the background so an agent can recall relevant details in later sessions.
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+5. **Kiro Crew**
 
-#### Event-Driven Architecture
+   - **Khoa Kiều** (Tech Lead at ACB) and **Nghi Danh** (AWS Community Builder) discussed how AI agents can support code reviews and system checks around the clock.
+   - During the Q&A, they demonstrated **Artifacts** by having Kiro Crew collect job listings and turn the data into a chart directly in the chat.
+   - They used **Break down context** to show how many tokens each component consumed. [Auto Compact](https://kiro.dev/docs/crew/chat/sessions/) summarizes earlier exchanges when context usage reaches a configured threshold. The speakers discussed **70–90%** as an example range.
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+### What I learned
 
-#### Compute Evolution
+- The pause between turns makes a noticeable difference in a voice conversation. Hearing the screening call helped me understand why the team paid attention to every second of response time.
+- I learned to distinguish agent memory from context compaction. Memory helps an agent recall information from previous conversations. Compaction makes room for new information in the current conversation.
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
+### Applying these lessons during my internship
 
-#### Amazon Q Developer
+- In [week 2](../../1-Worklog/1.2-Week2/), I studied a case where an action was allowed by IAM but denied in a particular AWS Region. The AWS RAM session helped me understand why I should also check the restrictions that the organization applies to the account.
+- In [week 9](../../1-Worklog/1.9-Week9/), I practiced reading `terraform plan` to see which resources Terraform would add, change or delete. When using AI for code review, I could ask an agent to explain a particular change and compare its explanation with the plan before applying it.
 
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+### My experience at the event
 
-### Key Takeaways
+I enjoyed seeing two different uses of AI in recruitment. In the first session, I heard an AI agent conduct a phone interview in Vietnamese. In the last session, I saw Kiro Crew turn job listings into a chart.
 
-#### Design Mindset
-
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
-
-### Applying to Work
-
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
-
-### Event Experience
-
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
-
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
-
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
-
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+My favorite part was the Q&A about managing context in **Kiro Crew**. I would like to add source code, documentation and error logs to a single session and use **Break down context** to see which takes up the most tokens.

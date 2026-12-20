@@ -1,59 +1,29 @@
 ---
 title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
+date: 2026-11-16
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Thiết kế cụm Amazon EKS cho môi trường thực hành** · 16/11/2026 – 22/11/2026
 
-### Mục tiêu tuần 8:
+### Mục tiêu tuần 8
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Xác định phần AWS quản lý và phần cần tự cấu hình trong cụm EKS.
+- Chọn số máy ban đầu và xem xét ảnh hưởng khi một máy Spot bị thu hồi.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 | **Kết nối control plane**<br>Tìm hiểu Kubernetes API endpoint, chứng chỉ cụm và context trong kubeconfig. Phân biệt công cụ `kubectl` trên Fedora với API server do EKS quản lý. | 16/11/2026 | 16/11/2026 | [Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html)<br>[kubeconfig](https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html) |
+| 3 | **Nhóm máy EC2**<br>So sánh hai phương án dùng toàn bộ On-Demand và kết hợp On-Demand với Spot. Xác định các subnet private nơi worker node sẽ chạy. | 17/11/2026 | 17/11/2026 | [Managed node groups](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html) |
+| 4 | **Giới hạn nhóm Spot**<br>Đọc ba giá trị `min_size`, `desired_size` và `max_size`. Xét trường hợp số yêu cầu tăng khi cụm chưa cài công cụ tự động điều chỉnh số node. | 18/11/2026 | 18/11/2026 | [Managed node groups](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html) |
+| 5 | **Dung lượng cho Pod**<br>Liệt kê các Pod hệ thống cần chạy trên từng node. So sánh giới hạn số Pod với tài nguyên CPU và bộ nhớ còn trống. | 19/11/2026 | 19/11/2026 | [EKS add-ons](https://docs.aws.amazon.com/eks/latest/userguide/eks-add-ons.html)<br>[Pod resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) |
+| 6 | **Quyền của ứng dụng**<br>Tìm hiểu cách liên kết ServiceAccount với IAM Role qua EKS Pod Identity. Xét quyền mà AWS Load Balancer Controller cần khi xử lý Ingress. | 20/11/2026 | 20/11/2026 | [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html)<br>[ALB on EKS](https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html) |
 
-### Kết quả đạt được tuần 8:
+### Kết quả đạt được tuần 8
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Em chọn phương án ban đầu gồm một máy On-Demand và hai máy Spot. Khi một máy bị thu hồi, khả năng chạy lại Pod phụ thuộc vào chỗ trống trên các máy còn lại.
+- Em biết cần kiểm tra cả giới hạn Pod và tài nguyên được yêu cầu. Đặt `max_size` cao hơn chỉ mở rộng giới hạn cho nhóm máy, chưa thiết lập cơ chế tự tăng theo tải.

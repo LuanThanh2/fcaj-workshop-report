@@ -1,59 +1,29 @@
 ---
 title: "Worklog Tuần 9"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Tổ chức mã hạ tầng bằng Terraform** · 23/11/2026 – 29/11/2026
 
-### Mục tiêu tuần 9:
+### Mục tiêu tuần 9
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Đọc được trình tự từ khai báo Terraform đến thay đổi hạ tầng AWS.
+- Tách phần dùng lại khỏi các giá trị phụ thuộc môi trường thực hành.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 | **Khởi tạo thư mục làm việc**<br>Xác định phiên bản Terraform, AWS provider và backend trong khối `terraform`. Tìm hiểu những gì `terraform init` chuẩn bị ở mỗi thư mục gốc. | 23/11/2026 | 23/11/2026 | [terraform init](https://developer.hashicorp.com/terraform/cli/commands/init) |
+| 3 | **Khai báo và gán biến**<br>So sánh giá trị mặc định trong khối `variable` với cấu hình trong `terraform.tfvars`. Xác định khi nào cần truyền `-var-file=lab.tfvars`. | 24/11/2026 | 24/11/2026 | [Input variables](https://developer.hashicorp.com/terraform/language/values/variables) |
+| 4 | **Đọc kế hoạch thay đổi**<br>Phân biệt `validate`, `plan` và `apply`. Đọc các ký hiệu thêm, sửa, thay thế và xóa trước khi chấp nhận thay đổi. | 25/11/2026 | 25/11/2026 | [terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan) |
+| 5 | **Module gốc và module con**<br>Theo dõi một giá trị CIDR đi từ biến ở thư mục gốc đến đầu vào của module VPC. Lần theo chiều ngược lại với `module.vpc.vpc_id`. | 26/11/2026 | 26/11/2026 | [Terraform modules](https://developer.hashicorp.com/terraform/language/modules)<br>[Outputs](https://developer.hashicorp.com/terraform/language/values/outputs) |
+| 6 | **State và output**<br>Xét trường hợp state đã có tài nguyên nhưng `terraform output` chưa in giá trị nào. Xác định output nào phải khai báo ở module gốc để phần khác sử dụng. | 27/11/2026 | 27/11/2026 | [Terraform state](https://developer.hashicorp.com/terraform/language/state)<br>[Remote state](https://developer.hashicorp.com/terraform/language/state/remote-state-data) |
 
-### Kết quả đạt được tuần 9:
+### Kết quả đạt được tuần 9
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Em đọc được cấu hình theo các tham chiếu giữa tài nguyên, biến và output. Số thứ tự trong tên tệp giúp em tìm mã, còn Terraform xác định thứ tự tạo từ quan hệ phụ thuộc.
+- Em chọn tách cấu hình môi trường và các cờ bật tài nguyên tính phí. Khi đổi tệp biến, em kiểm tra lại kế hoạch để phát hiện tài nguyên có thể bị xóa.

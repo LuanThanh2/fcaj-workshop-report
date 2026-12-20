@@ -1,59 +1,29 @@
 ---
 title: "Worklog Tuần 5"
-date: 2024-01-01
-weight: 1
+date: 2026-10-26
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Chọn dịch vụ lưu trữ cho từng bước mua hàng** · 26/10/2026 – 01/11/2026
 
-### Mục tiêu tuần 5:
+### Mục tiêu tuần 5
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Phân tích dữ liệu cần đọc hoặc ghi khi khách xem sản phẩm, thêm vào giỏ và đặt hàng.
+- Xác định cách ứng dụng truy cập từng dịch vụ và nơi giữ thông tin đăng nhập.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 | **Cơ sở dữ liệu quan hệ**<br>So sánh dữ liệu sản phẩm với đơn hàng và các dòng chi tiết. Tìm hiểu cách đặt RDS trong subnet private và vai trò của DB subnet group. | 26/10/2026 | 26/10/2026 | [RDS in a VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html) |
+| 3 | **Giỏ hàng**<br>Xét hai thao tác trên cùng giỏ hàng, cập nhật một sản phẩm và liệt kê toàn bộ sản phẩm của khách. Tìm hiểu khóa chính và chỉ mục phụ của DynamoDB. | 27/10/2026 | 27/10/2026 | [DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html) |
+| 4 | **Phiên thanh toán**<br>Ghi lại dữ liệu cần giữ giữa các màn hình nhập địa chỉ, chọn giao hàng và xác nhận. Tìm hiểu cách lưu phiên theo mã khách trong Redis. | 28/10/2026 | 28/10/2026 | [ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) |
+| 5 | **Thông báo đơn hàng**<br>Theo dõi một ví dụ từ lúc dịch vụ gửi sự kiện đến khi hàng đợi nhận tin. Phân biệt bản ghi đơn hàng với tin nhắn trên SQS. | 29/10/2026 | 29/10/2026 | [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html) |
+| 6 | **Thông tin đăng nhập**<br>So sánh cách ứng dụng dùng tên đăng nhập và mật khẩu khi kết nối RDS với cách SDK dùng quyền IAM để gọi DynamoDB và SQS. | 30/10/2026 | 30/10/2026 | [Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html)<br>[IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) |
 
-### Kết quả đạt được tuần 5:
+### Kết quả đạt được tuần 5
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Em lập được bảng đối chiếu giữa dữ liệu và dịch vụ AWS. Danh mục và đơn hàng phù hợp với mô hình quan hệ, còn giỏ hàng cần tra cứu nhanh theo khách.
+- Em chọn hai dấu hiệu để kiểm tra sau khi đặt hàng là mã đơn được lưu và số tin trong hàng đợi thay đổi. Chỉ xem giao diện xác nhận sẽ bỏ sót bước gửi sự kiện.

@@ -1,59 +1,29 @@
 ---
 title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+date: 2026-11-09
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Theo dõi đường đi của yêu cầu trong Kubernetes** · 09/11/2026 – 15/11/2026
 
-### Mục tiêu tuần 7:
+### Mục tiêu tuần 7
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Đọc manifest và xác định quan hệ giữa Deployment, Pod và Service.
+- Giải thích cách UI tìm và gọi một backend khi địa chỉ IP của Pod thay đổi.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 | **Pod và worker node**<br>Theo dõi cách scheduler tìm node phù hợp cho một Pod. Xét tình huống control plane hoạt động nhưng cụm chưa có worker node. | 09/11/2026 | 09/11/2026 | [Pods](https://kubernetes.io/docs/concepts/workloads/pods/)<br>[Kubernetes components](https://kubernetes.io/docs/concepts/overview/components/) |
+| 3 | **Deployment và ReplicaSet**<br>Đọc trường `replicas` và cách Deployment duy trì số Pod mong muốn. So sánh việc thay thế một Pod với việc khôi phục dữ liệu ứng dụng. | 10/11/2026 | 10/11/2026 | [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) |
+| 4 | **Chọn Pod bằng nhãn**<br>Đối chiếu `selector` trong Service với nhãn trên mẫu Pod. Lần theo cổng 80 của Service đến cổng `http` tương ứng với 8080 trong container. | 11/11/2026 | 11/11/2026 | [Service](https://kubernetes.io/docs/concepts/services-networking/service/) |
+| 5 | **Phân giải tên miền**<br>Lấy ví dụ UI gọi `http://catalog`. Tách bước CoreDNS trả lời truy vấn tên khỏi bước các quy tắc do kube-proxy thiết lập chuyển lưu lượng đến một Pod. | 12/11/2026 | 12/11/2026 | [Kubernetes DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)<br>[Service](https://kubernetes.io/docs/concepts/services-networking/service/) |
+| 6 | **Truy cập từ bên ngoài**<br>Vẽ thứ tự Ingress, Service và Pod. Xác định nơi cần kiểm tra khi có địa chỉ truy cập nhưng ứng dụng chưa sẵn sàng. | 13/11/2026 | 13/11/2026 | [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)<br>[Readiness probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/) |
 
-### Kết quả đạt được tuần 7:
+### Kết quả đạt được tuần 7
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Em biết kiểm tra tên Service, nhãn và cổng đích trước khi tìm lỗi ở ứng dụng. Nếu không có Pod sẵn sàng, em kiểm tra thêm EndpointSlice và readiness probe.
+- Em phân biệt số bản sao của Pod với số bản sao dữ liệu. Tăng `replicas` chỉ thay đổi số Pod mà Deployment muốn duy trì.

@@ -1,115 +1,142 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+date: 2026-12-20T00:00:00+07:00
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
+## Deploying a Microservices Application on Amazon EKS
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+### 1. Executive summary
 
-### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+An online store regularly updates its storefront and product catalog. Developers need to release a change to one service while keeping the others on their current versions. When rebuilding the environment, operators also need to ensure that each service has the correct database connection and access permissions.
 
-### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+We propose **deploying a microservices application on Amazon Elastic Kubernetes Service (Amazon EKS)**. The [AWS Retail Store Sample App](https://github.com/aws-containers/retail-store-sample-app) has five services. UI renders the storefront, Catalog supplies product details, Carts manages shopping carts, Checkout coordinates the purchase and Orders records each order.
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+**Terraform manages AWS infrastructure. Kubernetes manages each service on EKS.** The team can review infrastructure changes, deploy services individually and check connectivity after each update.
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+### 2. Problem, objectives and scope
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+#### Why use a common deployment process?
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+A storefront redesign involves updating only the UI. Recreating the MySQL database requires checking the endpoint in the Catalog configuration. If Catalog still points to the old database, the home page might return HTTP 200 while shoppers cannot browse products. The deployment process needs to identify which components change and how to verify the services that depend on them.
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+#### Objectives and acceptance criteria
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+| Objective | Approach | Acceptance check |
+| --- | --- | --- |
+| Rebuild a consistent environment | Manage networking, EKS and data services in Terraform. | Review the deployment plan against the configuration and check the required outputs. |
+| Update services independently | Give each microservice its own Deployment and Service. | Update the UI and verify that the other four services retain their current versions. |
+| Verify the deployed system | Check Pods, internal connectivity and a sample transaction. | All five Deployments are ready, the UI can reach four APIs and Orders returns the test order ID. |
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+#### Project scope
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+- **AWS infrastructure.** Use Terraform to provision a VPC, an Amazon EKS cluster and data services in `us-east-1`.
+- **Application deployment.** Deploy the five Retail Store services on EKS using Kubernetes manifests and version `1.3.0` container images from Amazon ECR Public.
+- **Testing.** Verify access through the Application Load Balancer, check connectivity between services and test the purchase flow from product selection to order confirmation.
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+### 3. Solution architecture
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+When a shopper opens the store, the Application Load Balancer (ALB) in the public subnets forwards the request to the UI Pod’s IP address. The UI and four backend services run on Amazon EKS nodes in private subnets. Each branch on the right shows where a service reads or writes data.
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+[![Retail Store in a VPC spanning three Availability Zones. The ALB routes requests to the UI on EKS. Carts reaches DynamoDB through a gateway endpoint, Catalog uses MySQL, and Checkout uses Redis and calls Orders. Orders writes to PostgreSQL and sends events to SQS.](../../static/images/2-Proposal/retail-store-overview.svg)](../../static/images/2-Proposal/retail-store-overview.svg "Open the full-size architecture diagram")
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+*When the shopper places an order, Checkout calls Orders. Orders writes the order to PostgreSQL and publishes an event to Amazon SQS along the dashed red arrow.*
 
-Total: $0.7/month, $8.40/12 months
+#### 3.1. Application architecture
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+Each microservice has a Deployment that manages its Pods and a Service that provides a stable internal address. The UI calls four APIs by Service name. When Kubernetes replaces a Pod, the Pod IP may change while the Service name stays the same.
 
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+**Technology choices and service responsibilities**
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+| Service | Technology | Responsibility and data |
+| --- | --- | --- |
+| UI | Java, Spring Boot | Renders the store and calls four internal APIs through Kubernetes Services. |
+| Catalog | Go, RDS for MySQL | Looks up products in the `catalogdb` database. |
+| Carts | Java, Spring Boot, DynamoDB | Updates quantities in the `Items` table and retrieves a shopper’s cart by customer ID. |
+| Checkout | Node.js, NestJS, ElastiCache for Redis OSS | Keeps session data as the shopper moves between delivery and confirmation screens. |
+| Orders | Java, Spring Boot, RDS for PostgreSQL, Amazon SQS | Saves orders in `ordersdb`, supports order lookup and publishes events for further processing. |
 
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+**Updating Catalog.** The team would change the image version in the Catalog Deployment and monitor the new Pod. The UI would continue to call `http://catalog`. Once the Pod is ready, the team would check that Catalog can retrieve the product list from MySQL.
 
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+#### 3.2. AWS infrastructure and request flow
+
+The VPC spans three Availability Zones in Northern Virginia. The pilot uses one On-Demand EC2 instance and three Spot instances. Both RDS instances run in Single-AZ mode.
+
+1. **Open the store.** The browser sends HTTP requests to a public Application Load Balancer (ALB) on port 80. The AWS Load Balancer Controller reads the Ingress and configures the ALB to forward traffic directly to the UI Pod IP on port 8080.
+2. **Choose a product.** The UI retrieves product details from Catalog. When the shopper adds an item, Carts writes to DynamoDB through a VPC gateway endpoint.
+3. **Confirm the details.** Checkout keeps the session in Redis as the shopper moves through delivery and simulated payment.
+4. **Place the order.** Checkout calls Orders. Orders writes the purchase to PostgreSQL and publishes an event to Amazon SQS. The UI displays an order ID for the shopper to keep.
+5. **Look up the order.** An operator checks the ID against the Orders API, then reviews the cart and the queue.
+
+**Network design.** The nodes share a NAT gateway in `us-east-1a` for public APIs such as SQS and Secrets Manager. Separate gateway endpoints route same-region DynamoDB and S3 traffic directly from the VPC. A NAT outage could interrupt event publication or requests for new credentials.
+
+#### 3.3. Application permissions and data protection
+
+- **Application permissions.** EKS Pod Identity associates each relevant service account with an IAM role. Carts can work with the cart table. Catalog and Orders can read database credentials. Orders can also send messages to SQS.
+- **Credentials.** Terraform uses `password_wo` when creating the RDS instances. At Pod startup, the AWS Secrets and Configuration Provider (ASCP) and the Secrets Store CSI Driver read one shared pilot secret and sync two Kubernetes Secrets, `catalog-db` and `orders-db`.
+- **Network access.** Destination security groups allow connections from the EKS security group to MySQL on port 3306, PostgreSQL on 5432 and Redis on 6379.
+
+### 4. Implementation plan
+
+**Infrastructure.** Four Terraform configurations provision the state backend, VPC, EKS cluster and data services. Each has its own state file in Amazon S3. The team reviews `terraform plan` before applying changes.
+
+**EKS cluster.** Two EC2 node groups run in private subnets. The AWS Load Balancer Controller manages the ALB based on the Ingress. The Pod Identity Agent and Secrets Store CSI Driver help workloads obtain AWS permissions and database credentials.
+
+**Application deployment.** The team compares database endpoints with Terraform outputs, updates ConfigMaps and applies Kubernetes manifests with `kubectl`. Each service has its own manifests so the team can update it independently.
+
+**Verification and handover.** The team checks Deployment status, ALB target health and data service connections. The handover guide explains how to repeat these steps, run a test transaction and remove resources.
+
+### 5. Timeline and milestones
+
+| Period | Phase | Deliverable |
+| --- | --- | --- |
+| 1 Oct – 1 Nov 2026 | Preparation | Define AWS access, network boundaries and state storage. |
+| 2 Nov – 6 Dec | Design | Map connections, access permissions and storage requirements for the five services. |
+| 7–13 Dec | Infrastructure | Set up S3, the VPC and the application subnets. |
+| 14–19 Dec | Integration | Provision EKS, connect data services and deploy the UI. |
+| 20 Dec | Evaluation | Check all five Deployments, verify ALB connectivity and place a test order. |
+
+### 6. Estimated budget
+
+We recommend running the environment only during scheduled trials. The estimate compares a four-hour session with 730 hours of continuous operation in `us-east-1` using the pilot configuration.
+
+| Component | Sizing assumption | 4 hours (USD) | 730 hours (USD) |
+| --- | --- | ---: | ---: |
+| EKS | One cluster under standard version support | 0.40 | 73.00 |
+| EC2 | One On-Demand `t3.small` and three Spot instances | 0.20 | 37.08 |
+| EBS | Four 20 GiB root volumes, assumed gp3 | 0.04 | 6.40 |
+| RDS | MySQL `db.t3.micro` and PostgreSQL `db.t4g.micro`, each Single-AZ with 20 GiB gp3 | 0.16 | 28.69 |
+| ElastiCache | One Redis OSS `cache.t3.micro` node | 0.07 | 12.41 |
+| ALB | One ALB averaging 0.1 LCU | 0.09 | 17.01 |
+| NAT gateway | One gateway processing 1 GB and 20 GB respectively | 0.23 | 33.75 |
+| Public IPv4 | Three ALB addresses and one NAT address assumed | 0.08 | 14.60 |
+| S3, DynamoDB, SQS, Secrets Manager | One secret, 0.1 GB each in S3 and DynamoDB, plus request charges | < 0.01 | 0.53 |
+| **Estimated total** | **Rounded after summing** | **1.27** | **223.48** |
+
+**Cost drivers.** EKS and the NAT gateway account for about 48% of the 730-hour estimate. Both charges continue if the team only scales down EC2. After preserving evidence and deciding which data to retain, operators will remove resources in dependency order.
+
+The assumed [Spot rate](https://aws.amazon.com/ec2/spot/pricing/) is USD 0.010 per instance-hour. An increase of USD 0.005 per instance-hour would add USD 10.95 for three instances over 730 hours. The estimate excludes taxes, discounts, free allowances, surplus CPU credits, cross-AZ transfers, outbound internet traffic and retained snapshots.
+
+### 7. Risks and mitigations
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Stale configuration after recreating EKS or RDS | Tools may target the wrong cluster or services may lose database access. | Update kubeconfig, verify Pod Identity associations and compare ConfigMaps with Terraform outputs. |
+| Spot interruption when the cluster has no spare Pod capacity | Each service has one replica. Its replacement may have to wait. | Reserve capacity, increase replicas and test node replacement before increasing traffic. |
+| Failure of a Single-AZ RDS instance or the only Redis node | Shoppers could lose their session or temporarily lose access to order history. | Test RDS recovery from a backup. Evaluate RDS Multi-AZ and Redis replicas. |
+| Public HTTP and shared credentials | The test configuration could expose real customer data. | Use synthetic data only. Add HTTPS and separate database accounts and secrets before launch. |
+
+### 8. Deployment results and next steps
+
+On **20 December 2026**, the team deployed five microservices on Amazon EKS using one On-Demand EC2 instance and three Spot instances. A test order helped verify how the services worked together.
+
+| Check | Observed result |
+| --- | --- |
+| Application readiness | All five Deployments had 1/1 Pods ready. The cluster reached its limit of 35 Pods, with 30 system Pods and 5 application Pods. |
+| Access through the ALB | The home page returned HTTP 200. The `/topology` page showed that the UI reached all four internal APIs. |
+| Data integration | The team accessed the UI through `kubectl port-forward` and added one item. DynamoDB and the Redis checkout session both recorded a quantity of one. The Orders API returned exactly one order matching the confirmation ID. |
+| Event publication | The approximate number of available SQS messages increased from zero to one. The team did not inspect the message body. |
+
+**The next tests will focus on repeatable deployments and independent updates.** The team will rebuild the environment from code, reserve capacity for new Pods, update the UI and repeat the purchase through the ALB. During the update, the team will monitor HTTP errors and verify that the other four services retain their current versions.

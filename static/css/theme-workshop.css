@@ -226,3 +226,61 @@ div.notices.info p {
   border-top: 30px solid #fd9827;
   background: #fff2db;
 }
+
+/* Keep worklog reference titles and inline Terraform names readable. */
+body[data-url*="/1-worklog/"] #body-inner td a {
+  word-break: normal;
+}
+
+body[data-url*="/1-worklog/"] #body-inner th:nth-child(5) {
+  min-width: 8.5rem;
+}
+
+body[data-url*="/1-worklog/"] #body-inner td code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  body[data-url*="/1-worklog/"] #body-inner table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  body[data-url*="/1-worklog/"] #body-inner th:nth-child(2):not(:last-child) {
+    min-width: 7rem;
+  }
+
+  body[data-url*="/1-worklog/"] #body-inner tr:has(th:nth-child(5)) th:nth-child(2) {
+    min-width: 16rem;
+  }
+}
+
+/* Proposal tables in both languages. */
+body[data-url*="/2-proposal/"] #body-inner td a {
+  word-break: normal;
+}
+
+@media (max-width: 1100px) {
+  body[data-url*="/2-proposal/"] #body-inner table {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  body[data-url*="/2-proposal/"] #body-inner :is(th, td) {
+    padding: 0.45rem 0.3rem;
+  }
+
+  body[data-url*="/2-proposal/"] #body-inner td code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.95em;
+  }
+
+  body[data-url*="/2-proposal/"] #body-inner table:has(th:nth-child(4)) td:nth-child(n+3) {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}

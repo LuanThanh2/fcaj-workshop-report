@@ -1,40 +1,44 @@
 ---
 title: "Nhật ký công việc"
-date: 2024-01-01
+date: 2026-10-01
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+### Triển khai Retail Store trên Amazon EKS với Terraform
 
-**Trong trang này** bạn sẽ cần giới thiệu worklog của bạn **như thế nào**? Bạn hoàn thành chương trình trong vòng **bao nhiêu tuần**? Bạn **đã làm gì** trong các tuần đó?
+Nhật ký gồm **12 tuần, từ 01/10 đến 19/12/2026**. Em bắt đầu với tài khoản AWS, mạng và lưu trữ. Từ những kiến thức này, em dùng Terraform để xây dựng hạ tầng và dùng manifest Kubernetes để triển khai giao diện của ứng dụng bán hàng Retail Store.
 
+Em tổng hợp lại tiến độ từ ghi chú thực hành và mã nguồn dự án. Từ tuần 2, ngày của từng buổi tự học được ước tính theo trình tự thực hiện.
 
-Thông thường và cũng là tiêu chuẩn, một worklog được thực hiện trong khoảng 3 tháng (trong suốt thời gian thực tập) với nội dung các tuần như sau:
+### Nhật ký theo tuần
 
-**Tuần 1:** [Làm quen với AWS và các dịch vụ cơ bản trong AWS](1.1-week1/)
+| Tuần | Thời gian | Nội dung chính |
+| :--: | :-- | :-- |
+| 1 | 01/10 – 05/10 | [Làm quen với AWS, AWS CLI và Amazon EC2](1.1-week1/) |
+| 2 | 06/10 – 11/10 | [Xác định tài khoản, vùng và quyền truy cập AWS](1.2-week2/) |
+| 3 | 12/10 – 18/10 | [Chia subnet và đọc bảng định tuyến trong Amazon VPC](1.3-week3/) |
+| 4 | 19/10 – 25/10 | [Bảo vệ dữ liệu trên Amazon S3 và tìm hiểu Terraform state](1.4-week4/) |
+| 5 | 26/10 – 01/11 | [Chọn dịch vụ lưu trữ cho từng bước mua hàng](1.5-week5/) |
+| 6 | 02/11 – 08/11 | [Từ mã nguồn đến container của Retail Store](1.6-week6/) |
+| 7 | 09/11 – 15/11 | [Theo dõi đường đi của yêu cầu trong Kubernetes](1.7-week7/) |
+| 8 | 16/11 – 22/11 | [Thiết kế cụm Amazon EKS cho môi trường thực hành](1.8-week8/) |
+| 9 | 23/11 – 29/11 | [Tổ chức mã hạ tầng bằng Terraform](1.9-week9/) |
+| 10 | 30/11 – 06/12 | [Lập kế hoạch triển khai Retail Store theo năm phần](1.10-week10/) |
+| 11 | 07/12 – 13/12 | [Bài 01–02 · Lưu state trên S3 và triển khai mạng VPC](1.11-week11/) |
+| 12 | 14/12 – 19/12 | [Bài 03–05 · Dựng EKS, kết nối dữ liệu và triển khai UI](1.12-week12/) |
 
-**Tuần 2:** [Làm công việc A...](1.2-week2/)
+### Tiến độ dự án đến ngày 19/12
 
-**Tuần 3:** [Làm công việc B...](1.3-week3/)
+| Bài | Kết quả |
+| :-- | :-- |
+| 01 · S3 | Tách key lưu state cho từng cấu hình Terraform, bật Versioning và khóa state trên S3. |
+| 02 · VPC | Tạo ba subnet public và ba subnet private trên ba Availability Zone, bổ sung Gateway Endpoint cho S3 và DynamoDB. |
+| 03 · EKS | Dựng cụm với hai nhóm node On-Demand và Spot, cấu hình Pod Identity, AWS Load Balancer Controller và các CSI driver. |
+| 04 · Dữ liệu | Chuẩn bị RDS MySQL, RDS PostgreSQL, DynamoDB, ElastiCache cho Redis và SQS. |
+| 05 · Retail Store | Khai báo hai SecretProviderClass và triển khai các tài nguyên UI trong namespace `default`. |
 
-**Tuần 4:** [Làm công việc C...](1.4-week4/)
+### Tài liệu tham khảo
 
-**Tuần 5:** [Làm công việc D...](1.5-week5/)
-
-**Tuần 6:** [Làm công việc E...](1.6-week6/)
-
-**Tuần 7:** [Làm công việc G...](1.7-week7/)
-
-**Tuần 8:** [Làm công việc H...](1.8-week8/)
-
-**Tuần 9:** [Làm công việc I...](1.9-week9/)
-
-**Tuần 10:** [Làm công việc L...](1.10-week10/)
-
-**Tuần 11:** [Làm công việc M...](1.11-week11/)
-
-**Tuần 12:** [Làm công việc N...](1.12-week12/)
+- [Ultimate DevOps Real-World Project Implementation AWS Cloud](https://ifg.udemy.com/course/aws-eks-kubernetes-karpenter-devops-production/learn/lecture/54201479#overview) – Khóa học trên Udemy.

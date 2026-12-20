@@ -1,58 +1,29 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Từ mã nguồn đến container của Retail Store** · 02/11/2026 – 08/11/2026
 
-### Mục tiêu tuần 6:
+### Mục tiêu tuần 6
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Tìm hiểu cách đóng gói một ứng dụng và cách Kubernetes lấy image từ registry.
+- Xác định những cấu hình có thể thay đổi khi triển khai cùng một image ở môi trường khác.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 | **Vòng đời container**<br>Phân biệt tệp Dockerfile, image được tạo từ tệp đó và tiến trình chạy trong container. Xác định lệnh khởi động ứng dụng. | 02/11/2026 | 02/11/2026 | [Docker](https://docs.docker.com/get-started/docker-overview/) |
+| 3 | **Địa chỉ image**<br>Tách địa chỉ image trên Amazon ECR Public thành registry, tên repository và tag. Tìm cách chỉ định phiên bản khi triển khai. | 03/11/2026 | 03/11/2026 | [Amazon ECR Public](https://docs.aws.amazon.com/AmazonECR/latest/public/what-is-ecr.html)<br>[Container images](https://kubernetes.io/docs/concepts/containers/images/) |
+| 4 | **Các thành phần Retail Store**<br>Theo dõi một lượt mua hàng từ UI đến Catalog và Carts, sau đó đến Checkout và Orders. Xác định dịch vụ nào nhận yêu cầu từ trình duyệt. | 04/11/2026 | 04/11/2026 | [Retail Store](https://github.com/aws-containers/retail-store-sample-app) |
+| 5 | **Biến môi trường**<br>Tìm hiểu cách ứng dụng nhận địa chỉ backend qua biến môi trường. So sánh trường hợp UI dùng dữ liệu mẫu và trường hợp UI gọi Service trong cụm. | 05/11/2026 | 05/11/2026 | [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/)<br>[Retail Store](https://github.com/aws-containers/retail-store-sample-app) |
+| 6 | **Điều kiện nhận lưu lượng**<br>Phân biệt thời điểm tiến trình khởi động với thời điểm ứng dụng có thể trả lời yêu cầu. Chọn đường dẫn kiểm tra theo từng dịch vụ. | 06/11/2026 | 06/11/2026 | [Readiness probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/) |
 
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Kết quả đạt được tuần 6
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Em xác định phạm vi thực hành là triển khai các image có sẵn trên ECR Public. Mã nguồn giúp em tra cứu tên biến, cổng và hành vi của ứng dụng.
+- Em có thể lần theo một lỗi giao diện từ cấu hình địa chỉ backend đến dịch vụ đang xử lý yêu cầu.

@@ -1,59 +1,29 @@
 ---
 title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Lập kế hoạch triển khai Retail Store theo năm phần** · 30/11/2026 – 06/12/2026
 
-### Mục tiêu tuần 10:
+### Mục tiêu tuần 10
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Đối chiếu các bài mẫu với phạm vi có thể triển khai trên tài khoản thực hành.
+- Xác định dữ liệu mỗi phần hạ tầng cần chuyển cho phần kế tiếp.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 | **Phạm vi dự án**<br>Chọn ứng dụng mẫu Retail Store để thực hành triển khai microservice. Xác định luồng cần trình bày từ xem sản phẩm đến ghi nhận đơn hàng. | 30/11/2026 | 30/11/2026 | [Retail Store](https://github.com/aws-containers/retail-store-sample-app) |
+| 3 | **Chia trách nhiệm giữa các thư mục**<br>Sắp xếp phần tạo bucket, VPC, EKS và dịch vụ dữ liệu thành bốn cấu hình Terraform. Dành phần thứ năm cho manifest Kubernetes. | 01/12/2026 | 01/12/2026 | [Remote state](https://developer.hashicorp.com/terraform/language/state/remote-state-data) |
+| 4 | **Đối chiếu hai cách viết VPC**<br>So sánh bài mẫu `06_06` và `06_07`. Xác định phần giữ ở module gốc và phần chuyển vào `modules/vpc`, gồm biến, cách tính subnet, tài nguyên và output. | 02/12/2026 | 02/12/2026 | [Terraform modules](https://developer.hashicorp.com/terraform/language/modules)<br>[cidrsubnet](https://developer.hashicorp.com/terraform/language/functions/cidrsubnet)<br>[Khóa học Udemy](https://ifg.udemy.com/course/aws-eks-kubernetes-karpenter-devops-production/learn/lecture/54201479#overview) |
+| 5 | **Chọn phiên bản ứng dụng**<br>Đối chiếu mã nguồn mẫu với trường `image` trong các manifest. Chọn tag `1.3.0` để tên biến cấu hình khớp với phiên bản dùng trong bài thực hành. | 03/12/2026 | 03/12/2026 | [Retail Store](https://github.com/aws-containers/retail-store-sample-app)<br>[Container images](https://kubernetes.io/docs/concepts/containers/images/) |
+| 6 | **Sơ đồ kết nối dữ liệu**<br>Ghép Catalog với MySQL, Carts với DynamoDB, Checkout với Redis và Orders với PostgreSQL cùng SQS. Ghi lại dịch vụ nào cần đọc mật khẩu và dịch vụ nào gọi AWS API. | 04/12/2026 | 04/12/2026 | [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html)<br>[RDS in a VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html) |
 
-### Kết quả đạt được tuần 10:
+### Kết quả đạt được tuần 10
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Em xác định được thứ tự triển khai. Cụm EKS sử dụng các subnet của VPC. Phần dữ liệu cần thêm tên cụm và ID nhóm bảo mật. Manifest ứng dụng sử dụng các endpoint và tên tài nguyên đã tạo.
+- Em chọn triển khai bằng các image có sẵn và quản lý hạ tầng bằng Terraform. Việc tự động build image và phát hành qua CI/CD nằm ngoài phạm vi đợt thực hành này.

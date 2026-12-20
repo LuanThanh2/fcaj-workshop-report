@@ -1,59 +1,29 @@
 ---
 title: "Worklog Tuần 4"
-date: 2024-01-01
-weight: 1
+date: 2026-10-19
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Bảo vệ dữ liệu trên Amazon S3 và tìm hiểu Terraform state** · 19/10/2026 – 25/10/2026
 
-### Mục tiêu tuần 4:
+### Mục tiêu tuần 4
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Tìm hiểu cách S3 phân biệt các tệp và lưu các phiên bản của cùng một tệp.
+- Chọn cấu hình lưu trạng thái hạ tầng cho các phần của dự án.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 | **Bucket và object key**<br>Tách một đường dẫn S3 thành tên bucket và key. So sánh hai tệp `terraform.tfstate` có cùng tên cuối nhưng nằm ở hai tiền tố khác nhau. | 19/10/2026 | 19/10/2026 | [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
+| 3 | **Quản lý phiên bản**<br>Theo dõi ví dụ ghi hai lần vào cùng một key. Tìm vị trí xem các version ID trên S3 Console và cách nhận biết phiên bản hiện tại. | 20/10/2026 | 20/10/2026 | [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) |
+| 4 | **Chặn truy cập công khai**<br>Đọc bốn tùy chọn Block Public Access. Phân biệt các tùy chọn xử lý ACL với các tùy chọn xử lý bucket policy. | 21/10/2026 | 21/10/2026 | [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) |
+| 5 | **Mã hóa mặc định**<br>Đối chiếu hai mục Encryption type và Blocked encryption types trên Console. Xác định ý nghĩa của SSE-S3 và SSE-C khi xuất hiện cùng màn hình. | 22/10/2026 | 22/10/2026 | [SSE-S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingServerSideEncryption.html) |
+| 6 | **Khóa state**<br>Phân tích trường hợp hai người cùng chạy `terraform apply` trên một state. Tìm hiểu cách backend S3 dùng `use_lockfile` để điều phối hai lần ghi. | 23/10/2026 | 23/10/2026 | [S3 backend](https://developer.hashicorp.com/terraform/language/backend/s3)<br>[Terraform state](https://developer.hashicorp.com/terraform/language/state) |
 
-### Kết quả đạt được tuần 4:
+### Kết quả đạt được tuần 4
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Em chọn một bucket dùng chung và tách key cho từng phần. Nhờ đó, phần tạo bucket và phần tạo mạng có thể quản lý tài nguyên theo hai state riêng.
+- Em phân biệt được hai tình huống cần xử lý. Versioning giúp tìm lại nội dung trước đó, còn khóa state giúp tránh hai tiến trình ghi đồng thời.

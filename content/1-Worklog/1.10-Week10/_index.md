@@ -1,57 +1,29 @@
 ---
 title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Planning the five stages of the Retail Store deployment** · 30/11/2026 – 06/12/2026
 
-### Week 10 Objectives:
+### Week 10 objectives
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Compare the course examples with what can be deployed in the lab account.
+- Identify the outputs each stage needs from earlier stages.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Work completed this week
 
+| Day | Task | Start date | End date | References |
+| :--: | :-- | :--: | :--: | :-- |
+| Mon | **Project scope**<br>Choose Retail Store as the sample application and map the demonstration from browsing a product to recording an order. | 30/11/2026 | 30/11/2026 | [Retail Store](https://github.com/aws-containers/retail-store-sample-app) |
+| Tue | **Directory responsibilities**<br>Organize the state bucket, network, cluster and data services into four Terraform configurations. Reserve the fifth directory for Kubernetes manifests. | 01/12/2026 | 01/12/2026 | [Remote state](https://developer.hashicorp.com/terraform/language/state/remote-state-data) |
+| Wed | **VPC module comparison**<br>Compare examples `06_06` and `06_07`. Identify the provider and backend in the root and the inputs, subnet calculations, resources and outputs in the child module. | 02/12/2026 | 02/12/2026 | [Terraform modules](https://developer.hashicorp.com/terraform/language/modules)<br>[cidrsubnet](https://developer.hashicorp.com/terraform/language/functions/cidrsubnet)<br>[Udemy course](https://ifg.udemy.com/course/aws-eks-kubernetes-karpenter-devops-production/learn/lecture/54201479#overview) |
+| Thu | **Application version**<br>Compare the sample source with the image references in the manifests. Select version `1.3.0` so that the environment variable names match the lab images. | 03/12/2026 | 03/12/2026 | [Retail Store](https://github.com/aws-containers/retail-store-sample-app)<br>[Container images](https://kubernetes.io/docs/concepts/containers/images/) |
+| Fri | **Data connections**<br>Map Catalog to MySQL, Carts to DynamoDB, Checkout to Redis and Orders to PostgreSQL and SQS. Identify which services need database passwords or AWS API permissions. | 04/12/2026 | 04/12/2026 | [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html)<br>[RDS in a VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html) |
 
-### Week 10 Achievements:
+### Week 10 outcomes
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- I mapped the deployment dependencies. EKS consumes subnet IDs, the data layer also needs the cluster name and security group ID, and the application uses the resulting endpoints and resource names.
+- I chose to deploy the published images and manage the infrastructure with Terraform. Automated builds and a CI/CD release pipeline were outside this phase.

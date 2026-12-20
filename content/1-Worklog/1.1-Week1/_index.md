@@ -1,57 +1,30 @@
 ---
 title: "Week 1 Worklog"
-date: 2024-01-01
+date: 2026-10-01
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Getting started with AWS, the AWS CLI and Amazon EC2** · 01/10/2026 – 05/10/2026
 
-### Week 1 Objectives:
+### Week 1 objectives
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Meet the other members of First Cloud AI Journey (FCAJ) and learn how the program works.
+- Explore core AWS services through the AWS Management Console and the AWS CLI.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Work completed this week
 
+| Day | Task | Start date | End date | References |
+| :--: | :-- | :--: | :--: | :-- |
+| Thu | **FCAJ orientation**<br>Met the team, reviewed the internship guidelines and studied Module 01 on cloud computing, migration and AWS infrastructure. | 01/10/2026 | 01/10/2026 | [Module 01 - AWS Fundamentals](https://github.com/danielleit241/aws-fcj-learning/tree/main/Module-01) |
+| Fri | **AWS services and infrastructure**<br>Grouped services into compute, storage, networking and databases. Compared Regions, Availability Zones and edge locations. Reviewed cost management tools, draw.io diagrams and the workshop format. | 02/10/2026 | 02/10/2026 | [AWS Cloud Journey](https://cloudjourney.awsstudygroup.com/)<br>[AWS tutorial](https://www.youtube.com/watch?v=l8isyDe-GwY)<br>[AWS tutorial](https://www.youtube.com/watch?v=mXRqgMr_97U) |
+| Sat | **Account and tools**<br>Reviewed the AWS Free Tier, created an AWS account, explored the console and configured the AWS CLI. | 03/10/2026 | 03/10/2026 | [AWS Cloud Journey](https://cloudjourney.awsstudygroup.com/) |
+| Sun | **EC2 fundamentals**<br>Reviewed instance types, Amazon Machine Images (AMIs), EBS volumes, Elastic IP addresses and SSH access. | 04/10/2026 | 05/10/2026 | [AWS Cloud Journey](https://cloudjourney.awsstudygroup.com/) |
+| Mon | **EC2 lab**<br>Launched an instance, connected over SSH and attached an EBS volume. | 05/10/2026 | 05/10/2026 | [AWS Cloud Journey](https://cloudjourney.awsstudygroup.com/) |
 
-### Week 1 Achievements:
+### Week 1 outcomes
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- I could identify the main AWS service categories and locate resources in the console.
+- I configured the CLI with credentials and a default Region. I practiced checking the active account, listing Regions, managing key pairs and inspecting EC2 instances.
+- I connected to a virtual machine and identified its attached storage. I also learned the basics of drawing an AWS architecture in draw.io.

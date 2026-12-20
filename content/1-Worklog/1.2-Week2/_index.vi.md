@@ -1,59 +1,28 @@
 ---
 title: "Worklog Tuần 2"
-date: 2024-01-01
-weight: 1
+date: 2026-10-06
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Xác định tài khoản, vùng và quyền truy cập AWS** · 06/10/2026 – 11/10/2026
 
-### Mục tiêu tuần 2:
+### Mục tiêu tuần 2
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Kiểm tra tài khoản và vùng đang sử dụng trước khi thực hành trên Fedora.
+- Phân biệt quyền của người vận hành với quyền mà một dịch vụ AWS cần khi chạy.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 3 | **Tài khoản đang sử dụng**<br>Đọc kết quả `aws sts get-caller-identity`. Đối chiếu trường `Account` và `Arn` với phiên đăng nhập trên Console. | 06/10/2026 | 06/10/2026 | [get-caller-identity](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html) |
+| 4 | **Vùng làm việc**<br>Xem nguồn cấu hình bằng `aws configure list`. So sánh vùng mặc định với vùng được chỉ định qua `--region` khi liệt kê EC2. | 07/10/2026 | 07/10/2026 | [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html) |
+| 5 | **IAM Role và chính sách**<br>Đọc một trust policy để tìm bên có thể nhận role. Đối chiếu với `Action` và `Resource` trong chính sách quyền gắn vào role. | 08/10/2026 | 08/10/2026 | [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)<br>[IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) |
+| 6 | **Giới hạn của tài khoản thành viên**<br>Tìm hiểu cách AWS Organizations áp dụng SCP. Xét trường hợp một thao tác được IAM cho phép nhưng bị từ chối tại một vùng. | 09/10/2026 | 09/10/2026 | [Service control policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) |
 
-### Kết quả đạt được tuần 2:
+### Kết quả đạt được tuần 2
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Khi không thấy tài nguyên trên Console, em kiểm tra tài khoản, vùng và bộ lọc trước khi kết luận tài nguyên chưa được tạo.
+- Em đã biết tìm riêng hai thông tin trong IAM là bên nào được nhận role và role đó được làm gì. Cách đọc này giúp em phân tích các role của EKS ở những tuần sau.

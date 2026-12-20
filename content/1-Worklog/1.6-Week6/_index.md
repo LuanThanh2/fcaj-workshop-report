@@ -1,57 +1,29 @@
 ---
 title: "Week 6 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**From Retail Store source code to a running container** · 02/11/2026 – 08/11/2026
 
-### Week 6 Objectives:
+### Week 6 objectives
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Understand how an application is packaged and how Kubernetes retrieves its image.
+- Identify which settings can change when the same image runs in a different environment.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Work completed this week
 
+| Day | Task | Start date | End date | References |
+| :--: | :-- | :--: | :--: | :-- |
+| Mon | **Container lifecycle**<br>Distinguish a Dockerfile, the image built from it and the running process. Identify the application startup command. | 02/11/2026 | 02/11/2026 | [Docker](https://docs.docker.com/get-started/docker-overview/) |
+| Tue | **Image references**<br>Break an Amazon ECR Public image reference into its registry, repository and tag. Locate the version used by a deployment. | 03/11/2026 | 03/11/2026 | [Amazon ECR Public](https://docs.aws.amazon.com/AmazonECR/latest/public/what-is-ecr.html)<br>[Container images](https://kubernetes.io/docs/concepts/containers/images/) |
+| Wed | **Retail Store components**<br>Trace a purchase from the UI through Catalog and Carts to Checkout and Orders. Identify the browser-facing service. | 04/11/2026 | 04/11/2026 | [Retail Store](https://github.com/aws-containers/retail-store-sample-app) |
+| Thu | **Environment variables**<br>Examine how the UI obtains backend URLs. Compare the sample data mode with calls to services in the cluster. | 05/11/2026 | 05/11/2026 | [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/)<br>[Retail Store](https://github.com/aws-containers/retail-store-sample-app) |
+| Fri | **Readiness**<br>Compare process startup with the first point at which an application can serve requests. Identify an appropriate health path for each service. | 06/11/2026 | 06/11/2026 | [Readiness probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/) |
 
-### Week 6 Achievements:
+### Week 6 outcomes
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- I chose the published ECR Public images for the lab and used the source code to check variable names, ports and application behavior.
+- I could trace a UI issue from an endpoint setting to the service responsible for that request.

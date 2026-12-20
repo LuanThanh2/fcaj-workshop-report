@@ -1,59 +1,46 @@
 ---
 title: "Worklog Tuần 1"
-date: 2024-01-01
+date: 2026-10-01
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Làm quen với AWS, AWS CLI và Amazon EC2** · 01/10/2026 – 05/10/2026
 
-### Mục tiêu tuần 1:
+### Mục tiêu tuần 1
 
 * Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Hiểu các dịch vụ AWS cơ bản và cách sử dụng AWS Management Console & AWS CLI.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 5 | - Làm quen với các thành viên trong First Cloud AI Journey (FCAJ).<br>- Tìm hiểu nội quy, quy định tại đơn vị thực tập.<br>- Tìm hiểu kiến thức cơ bản về điện toán đám mây và AWS.<br>- Học Module 01: Giới thiệu điện toán đám mây, lợi ích của AWS, hành trình chuyển đổi lên đám mây và hạ tầng AWS. | 01/10/2026 | 01/10/2026 | [Module 01 - AWS Fundamentals](https://github.com/danielleit241/aws-fcj-learning/tree/main/Module-01) |
+| 6 | - Tìm hiểu các nhóm dịch vụ chính của AWS:<br>&emsp; + Compute<br>&emsp; + Storage<br>&emsp; + Networking<br>&emsp; + Database<br>- Tìm hiểu hạ tầng toàn cầu AWS: Regions, Availability Zones và Edge Locations.<br>- Tìm hiểu các công cụ quản lý AWS và phương pháp tối ưu chi phí.<br>- Làm quen với cách thiết kế sơ đồ kiến trúc AWS bằng draw.io.<br>- Tìm hiểu cách thực hiện workshop AWS thông qua tài liệu hướng dẫn. | 02/10/2026 | 02/10/2026 | [AWS Cloud Journey](https://cloudjourney.awsstudygroup.com/)<br>[Video hướng dẫn AWS](https://www.youtube.com/watch?v=l8isyDe-GwY)<br>[Video hướng dẫn AWS](https://www.youtube.com/watch?v=mXRqgMr_97U) |
+| 7 | - Tìm hiểu AWS Free Tier.<br>- Tìm hiểu AWS Management Console và AWS CLI.<br>- **Thực hành:**<br>&emsp; + Tạo tài khoản AWS.<br>&emsp; + Cài đặt và cấu hình AWS CLI.<br>&emsp; + Thực hiện các thao tác cơ bản bằng AWS CLI. | 03/10/2026 | 03/10/2026 | [AWS Cloud Journey](https://cloudjourney.awsstudygroup.com/) |
+| CN | - Tìm hiểu các kiến thức cơ bản về Amazon EC2:<br>&emsp; + Instance Types<br>&emsp; + Amazon Machine Image (AMI)<br>&emsp; + Amazon EBS<br>- Tìm hiểu các phương thức kết nối SSH đến EC2.<br>- Tìm hiểu Elastic IP. | 04/10/2026 | 05/10/2026 | [AWS Cloud Journey](https://cloudjourney.awsstudygroup.com/) |
+| 2 | - **Thực hành:**<br>&emsp; + Tạo EC2 instance.<br>&emsp; + Kết nối đến EC2 instance bằng SSH.<br>&emsp; + Gắn EBS volume vào EC2 instance. | 05/10/2026 | 05/10/2026 | [AWS Cloud Journey](https://cloudjourney.awsstudygroup.com/) |
 
-### Kết quả đạt được tuần 1:
+### Kết quả đạt được tuần 1
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
+* Hiểu các khái niệm cơ bản về điện toán đám mây và AWS.
+* Nắm được các nhóm dịch vụ AWS cơ bản:
   * Compute
   * Storage
-  * Networking 
+  * Networking
   * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
+* Làm quen với AWS Management Console và cách truy cập, sử dụng các dịch vụ AWS thông qua giao diện web.
+* Tìm hiểu AWS CLI và cách cấu hình các thông tin cần thiết:
   * Access Key
   * Secret Key
   * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Tìm hiểu các thao tác cơ bản bằng AWS CLI:
+  * Kiểm tra thông tin tài khoản và cấu hình.
+  * Lấy danh sách Region.
+  * Kiểm tra thông tin dịch vụ EC2.
+  * Tạo và quản lý Key Pair.
+  * Kiểm tra thông tin tài nguyên AWS.
+* Làm quen với việc sử dụng AWS Management Console và AWS CLI để quản lý tài nguyên AWS.
+* Bước đầu nắm được cách xây dựng sơ đồ kiến trúc AWS bằng draw.io.

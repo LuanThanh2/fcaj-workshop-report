@@ -1,57 +1,29 @@
 ---
 title: "Week 9 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Organizing infrastructure code with Terraform** · 23/11/2026 – 29/11/2026
 
-### Week 9 Objectives:
+### Week 9 objectives
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Follow the steps from a Terraform configuration to a proposed AWS change.
+- Separate reusable code from environment-specific values.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Work completed this week
 
+| Day | Task | Start date | End date | References |
+| :--: | :-- | :--: | :--: | :-- |
+| Mon | **Working directory initialization**<br>Locate the version constraint, AWS provider and backend configuration. Review what `terraform init` prepares for each root module. | 23/11/2026 | 23/11/2026 | [terraform init](https://developer.hashicorp.com/terraform/cli/commands/init) |
+| Tue | **Input variables**<br>Compare variable defaults with assignments in `terraform.tfvars`. Identify when the lab requires an explicit `-var-file=lab.tfvars`. | 24/11/2026 | 24/11/2026 | [Input variables](https://developer.hashicorp.com/terraform/language/values/variables) |
+| Wed | **Change review**<br>Compare validation, planning and application. Recognize additions, updates, replacements and deletions in a plan. | 25/11/2026 | 25/11/2026 | [terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan) |
+| Thu | **Root and child modules**<br>Follow a CIDR value from the root configuration to a VPC module input. Trace the VPC ID back through `module.vpc.vpc_id`. | 26/11/2026 | 26/11/2026 | [Terraform modules](https://developer.hashicorp.com/terraform/language/modules)<br>[Outputs](https://developer.hashicorp.com/terraform/language/values/outputs) |
+| Fri | **State and outputs**<br>Examine a state that contains resources but has no root outputs. Identify the values the root module must expose for another configuration to consume. | 27/11/2026 | 27/11/2026 | [Terraform state](https://developer.hashicorp.com/terraform/language/state)<br>[Remote state](https://developer.hashicorp.com/terraform/language/state/remote-state-data) |
 
-### Week 9 Achievements:
+### Week 9 outcomes
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- I learned to follow references between resources, variables and outputs. File numbers help me navigate the code while Terraform uses dependencies to order operations.
+- I separated environment values from switches for paid resources and made a fresh plan part of the review when changing variable files.

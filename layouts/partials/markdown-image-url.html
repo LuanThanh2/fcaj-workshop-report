@@ -1,0 +1,6 @@
+{{- /* Markdown previews use the source path. Hugo publishes static/ at the site root. */ -}}
+{{- $url := . -}}
+{{- if findRE `^(\.\./)+static/(images|files)/` $url -}}
+  {{- $url = replaceRE `^(\.\./)+static/` "" $url | relURL -}}
+{{- end -}}
+{{- return $url -}}

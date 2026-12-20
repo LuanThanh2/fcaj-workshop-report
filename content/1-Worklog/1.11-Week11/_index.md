@@ -1,57 +1,31 @@
 ---
 title: "Week 11 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-12-07
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Parts 01–02 · Storing state in S3 and deploying the VPC** · 07/12/2026 – 13/12/2026
 
-### Week 11 Objectives:
+### Week 11 objectives
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Create an S3 backend with separate state files for each infrastructure configuration.
+- Deploy six subnets through a Terraform module and verify their outbound routes.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Work completed this week
 
+| Day | Task | Start date | End date | References |
+| :--: | :-- | :--: | :--: | :-- |
+| Mon | **Environment setup**<br>Review the AWS CLI configuration on Fedora, choose `us-east-1` and the `dev` environment, and identify shared naming inputs. | 07/12/2026 | 08/12/2026 | [terraform init](https://developer.hashicorp.com/terraform/cli/commands/init)<br>[Input variables](https://developer.hashicorp.com/terraform/language/values/variables) |
+| Wed | **Backend design**<br>Choose distinct keys for the bootstrap and VPC states. Plan how to create the bucket before moving its own state to S3. | 09/12/2026 | 09/12/2026 | [S3 backend](https://developer.hashicorp.com/terraform/language/backend/s3) |
+| Thu | **Part 01 · Bucket creation**<br>Define the input variables, a random suffix for the bucket name and the `tfstate_bucket_id` output. Compare the bucket name with its Name tag. | 10/12/2026 | 10/12/2026 | [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)<br>[Outputs](https://developer.hashicorp.com/terraform/language/values/outputs) |
+| Fri | **S3 settings**<br>Enable versioning, SSE-S3 and all four Block Public Access settings in `c3-s3bucket.tf`. Check the Properties and Permissions tabs in the console. | 11/12/2026 | 11/12/2026 | [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)<br>[S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) |
+| Sat | **State migration and part 02**<br>Use `terraform init -migrate-state` for the bootstrap configuration and enable `use_lockfile`. Select three Availability Zones and calculate subnet ranges with `cidrsubnet`. | 12/12/2026 | 12/12/2026 | [S3 backend](https://developer.hashicorp.com/terraform/language/backend/s3)<br>[cidrsubnet](https://developer.hashicorp.com/terraform/language/functions/cidrsubnet) |
+| Sun | **Network verification**<br>Check the six subnets in the VPC resource map. Move default routes into separate resources and import the existing public route. Enable the NAT gateway through `lab.tfvars` and expose subnet IDs for EKS. | 13/12/2026 | 13/12/2026 | [Route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html)<br>[NAT gateways](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html) |
 
-### Week 11 Achievements:
+### Week 11 outcomes
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Parts 01 and 02 use one bucket with separate state keys. I checked the bucket name with `terraform output -raw tfstate_bucket_id`.
+- The VPC uses `10.0.0.0/16`. Public subnets use indices 0, 1 and 2, and private subnets use indices 10, 11 and 12. Each subnet has a `/24` prefix.
+- I resolved a plan that proposed creating an existing route. Importing it let Terraform track the route at its new resource address.

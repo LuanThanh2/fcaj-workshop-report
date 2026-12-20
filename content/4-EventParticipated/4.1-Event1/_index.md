@@ -1,126 +1,66 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-09-26T08:30:00+07:00
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+## Event report on the First Cloud AI Journey (FCAJ) Program Kick-off
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+I attended the **First Cloud AI Journey** kick-off at 8:30 a.m. on September 26, 2026, on the 26th floor of Bitexco Tower in Ho Chi Minh City.
 
-### Event Objectives
+### Event objectives
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Introduce the FCAJ program and the AWS cloud platform.
+- Give students a sense of how the IT industry has changed over the years.
+- Discuss how AI affects the way people study and work in IT.
+- Give participants a chance to meet each other.
 
-### Speakers
+### Highlights
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+1. **Introduction to Amazon Web Services (AWS)**
 
-### Key Highlights
+   - The speakers opened the session with an overview of AWS.
+   - The introduction helped me picture how I could use cloud services to run an application, from launching a server to storing data.
 
-#### Identifying the drawbacks of legacy application architecture
+2. **The IT industry then and now**
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+   - The speakers compared the IT industry today with what it was like in previous years.
+   - One change I recognize from my own studies is how I troubleshoot code. I used to search Google for the error message, read documentation or look for similar problems on forums.
+   - Now I can also ask an AI tool about the specific code I am working on and follow up on anything I still find confusing.
 
-#### Transitioning to modern application architecture – Microservices
+3. **How AI affects work today**
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+   - The discussion reminded me of several programming tasks AI can help with, such as understanding an existing function, writing code and preparing test cases.
+   - AI can suggest several ways to solve the same problem. The programmer still needs to check each suggestion against the original requirements and test the results.
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+4. **The future of IT**
 
-#### Domain-Driven Design (DDD)
+   - The point I remember most was that **the further ahead we look, the harder it is to make accurate predictions**.
+   - Today, I can ask an AI tool to write a function and run it to check the result. No one knows for sure which tasks AI will handle several years from now or what a programmer’s typical day will look like then.
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+### What I learned
 
-#### Event-Driven Architecture
+- **Studying on my own**
+  - When I encounter a new concept, I can ask AI for a simple example and then try to reproduce it on my own.
+  - When something goes wrong, identifying the step that failed and the result I expected helps me ask a more specific question.
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+- **Preparing for a career in IT**
+  - Predictions about programming jobs can change over time. During my internship, I want to focus on reading code, getting hands-on experience with AWS and investigating problems on my own.
 
-#### Compute Evolution
+### Applying these lessons during my internship
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
+- **Working with AWS**
+  - In [my first week](../../1-Worklog/1.1-Week1/), I learned how to list EC2 instances using the AWS CLI.
+  - If the list differs from what I see in the AWS console, I can check whether both are using the same account and Region.
 
-#### Amazon Q Developer
+- **Using AI to help with programming**
+  - For example, I could ask AI to write a function that returns only running EC2 instances.
+  - I would test the function with a list containing both running and stopped instances, then try it again with an empty list.
 
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+### My experience at the event
 
-### Key Takeaways
+The discussion about the future of IT stayed with me. My internship was about to start, and I wondered what I should focus on learning when AI could already write code. After the session, I thought of a way to check my understanding. In the EC2 example above, if the assignment changed from finding running instances to finding stopped ones, could I adapt the function myself?
 
-#### Design Mindset
-
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
-
-### Applying to Work
-
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
-
-### Event Experience
-
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
-
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
-
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
-
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+After the talks, I joined the other participants for a **mini-game**. The relaxed atmosphere made it easier to start conversations and get to know others in the program.

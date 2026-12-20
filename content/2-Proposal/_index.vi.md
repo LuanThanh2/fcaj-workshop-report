@@ -1,108 +1,142 @@
 ---
 title: "Bản đề xuất"
-date: 2024-01-01
+date: 2026-12-20T00:00:00+07:00
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
+## Triển khai ứng dụng theo kiến trúc microservices trên Amazon EKS
 
-# IoT Weather Platform for Lab Research  
-## Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực  
+### 1. Tóm tắt đề xuất
 
-### 1. Tóm tắt điều hành  
-IoT Weather Platform được thiết kế dành cho nhóm *ITea Lab* tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10–15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.  
+Một cửa hàng trực tuyến thường xuyên thay đổi giao diện và danh mục sản phẩm. Nhóm phát triển cần cập nhật từng dịch vụ mà vẫn giữ nguyên phiên bản của các dịch vụ còn lại. Khi dựng lại môi trường, nhóm vận hành cũng cần bảo đảm từng dịch vụ kết nối đúng cơ sở dữ liệu và có đủ quyền truy cập.
 
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.  
+Dự án đề xuất **triển khai ứng dụng theo kiến trúc microservices trên Amazon Elastic Kubernetes Service (Amazon EKS)**. Ứng dụng mẫu [Retail Store của AWS](https://github.com/aws-containers/retail-store-sample-app) gồm năm dịch vụ đảm nhiệm các chức năng của cửa hàng. UI hiển thị giao diện, Catalog cung cấp danh mục sản phẩm, Carts quản lý giỏ hàng, Checkout xử lý các bước đặt hàng và Orders lưu đơn.
 
-*Giải pháp*  
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.  
+**Terraform quản lý hạ tầng AWS. Kubernetes quản lý từng dịch vụ trên EKS.** Nhóm có thể xem trước thay đổi hạ tầng, triển khai riêng từng dịch vụ và kiểm tra kết nối sau mỗi lần cập nhật.
 
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6–12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.  
+### 2. Bài toán, mục tiêu và phạm vi
 
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
+#### Vì sao cần một quy trình triển khai chung?
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+Khi đổi giao diện, nhóm chỉ cần cập nhật UI. Khi tạo lại cơ sở dữ liệu MySQL, nhóm phải kiểm tra địa chỉ kết nối trong cấu hình Catalog. Nếu Catalog vẫn dùng địa chỉ cũ, trang chủ có thể phản hồi HTTP 200 trong khi khách không xem được sản phẩm. Vì vậy, quy trình triển khai cần xác định rõ thành phần nào thay đổi và cách kiểm tra các dịch vụ liên quan.
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+#### Mục tiêu và tiêu chí đánh giá
 
-*Dịch vụ AWS sử dụng*  
-- *AWS IoT Core*: Tiếp nhận dữ liệu MQTT từ 5 trạm, mở rộng lên 15.  
-- *AWS Lambda*: Xử lý dữ liệu và kích hoạt Glue jobs (2 hàm).  
-- *Amazon API Gateway*: Giao tiếp với ứng dụng web.  
-- *Amazon S3*: Lưu trữ dữ liệu thô (data lake) và dữ liệu đã xử lý (2 bucket).  
-- *AWS Glue*: Crawlers lập chỉ mục dữ liệu, ETL jobs chuyển đổi và tải dữ liệu.  
-- *AWS Amplify*: Lưu trữ giao diện web Next.js.  
-- *Amazon Cognito*: Quản lý quyền truy cập cho người dùng phòng lab.  
+| Mục tiêu | Cách thực hiện | Tiêu chí kiểm tra |
+| --- | --- | --- |
+| Dựng lại môi trường nhất quán | Quản lý mạng, EKS và các dịch vụ dữ liệu bằng Terraform. | So sánh kế hoạch triển khai với cấu hình và kiểm tra các đầu ra cần thiết. |
+| Cập nhật từng dịch vụ | Tách Deployment và Service cho từng microservice. | Thử cập nhật UI và kiểm tra bốn dịch vụ còn lại vẫn giữ nguyên phiên bản. |
+| Xác minh hệ thống sau triển khai | Kiểm tra Pod, kết nối nội bộ và giao dịch mẫu. | Năm Deployment sẵn sàng, UI gọi được bốn API và Orders trả về đúng mã đơn thử. |
 
-*Thiết kế thành phần*  
-- *Thiết bị biên*: Raspberry Pi thu thập và lọc dữ liệu cảm biến, gửi tới IoT Core.  
-- *Tiếp nhận dữ liệu*: AWS IoT Core nhận tin nhắn MQTT từ thiết bị biên.  
-- *Lưu trữ dữ liệu*: Dữ liệu thô lưu trong S3 data lake; dữ liệu đã xử lý lưu ở một S3 bucket khác.  
-- *Xử lý dữ liệu*: AWS Glue Crawlers lập chỉ mục dữ liệu; ETL jobs chuyển đổi để phân tích.  
-- *Giao diện web*: AWS Amplify lưu trữ ứng dụng Next.js cho bảng điều khiển và phân tích thời gian thực.  
-- *Quản lý người dùng*: Amazon Cognito giới hạn 5 tài khoản hoạt động.  
+#### Phạm vi dự án
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết — mỗi phần trải qua 4 giai đoạn:  
-1. *Nghiên cứu và vẽ kiến trúc*: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).  
-2. *Tính toán chi phí và kiểm tra tính khả thi*: Sử dụng AWS Pricing Calculator để ước tính và điều chỉnh (Tháng 1).  
-3. *Điều chỉnh kiến trúc để tối ưu chi phí/giải pháp*: Tinh chỉnh (ví dụ tối ưu Lambda với Next.js) để đảm bảo hiệu quả (Tháng 2).  
-4. *Phát triển, kiểm thử, triển khai*: Lập trình Raspberry Pi, AWS services với CDK/SDK và ứng dụng Next.js, sau đó kiểm thử và đưa vào vận hành (Tháng 2–3).  
+- **Hạ tầng AWS.** Dùng Terraform để tạo VPC, cụm Amazon EKS và các dịch vụ dữ liệu tại `us-east-1`.
+- **Ứng dụng.** Triển khai năm dịch vụ của Retail Store trên EKS bằng các tệp cấu hình Kubernetes và image phiên bản `1.3.0` từ Amazon ECR Public.
+- **Kiểm thử.** Kiểm tra truy cập qua Application Load Balancer, kết nối giữa các dịch vụ và quy trình mua hàng từ lúc chọn sản phẩm đến khi xác nhận đơn thử.
 
-*Yêu cầu kỹ thuật*  
-- *Trạm thời tiết biên*: Cảm biến (nhiệt độ, độ ẩm, lượng mưa, tốc độ gió), vi điều khiển ESP32, Raspberry Pi làm thiết bị biên. Raspberry Pi chạy Raspbian, sử dụng Docker để lọc dữ liệu và gửi 1 MB/ngày/trạm qua MQTT qua Wi-Fi.  
-- *Nền tảng thời tiết*: Kiến thức thực tế về AWS Amplify (lưu trữ Next.js), Lambda (giảm thiểu do Next.js xử lý), AWS Glue (ETL), S3 (2 bucket), IoT Core (gateway và rules), và Cognito (5 người dùng). Sử dụng AWS CDK/SDK để lập trình (ví dụ IoT Core rules tới S3). Next.js giúp giảm tải Lambda cho ứng dụng web fullstack.  
+### 3. Kiến trúc giải pháp
 
-### 5. Lộ trình & Mốc triển khai  
-- *Trước thực tập (Tháng 0)*: 1 tháng lên kế hoạch và đánh giá trạm cũ.  
-- *Thực tập (Tháng 1–3)*:  
-    - Tháng 1: Học AWS và nâng cấp phần cứng.  
-    - Tháng 2: Thiết kế và điều chỉnh kiến trúc.  
-    - Tháng 3: Triển khai, kiểm thử, đưa vào sử dụng.  
-- *Sau triển khai*: Nghiên cứu thêm trong vòng 1 năm.  
+Khi khách mở cửa hàng, Application Load Balancer (ALB) trong các subnet công khai chuyển yêu cầu đến IP của Pod UI. UI và bốn dịch vụ phía sau chạy trên các node Amazon EKS trong các subnet riêng. Mỗi nhánh ở bên phải sơ đồ cho biết dịch vụ nào đọc hoặc ghi dữ liệu ở đâu.
 
-### 6. Ước tính ngân sách  
-Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
-Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).  
+[![Kiến trúc Retail Store trong VPC trải trên ba vùng sẵn sàng. ALB chuyển yêu cầu đến UI trên EKS. Carts truy cập DynamoDB qua Gateway Endpoint, Catalog dùng MySQL, Checkout dùng Redis và gọi Orders. Orders ghi đơn vào PostgreSQL và gửi sự kiện đến SQS.](../../static/images/2-Proposal/retail-store-overview.svg)](../../static/images/2-Proposal/retail-store-overview.svg "Mở sơ đồ ở kích thước đầy đủ")
 
-*Chi phí hạ tầng*  
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).  
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).  
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).  
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).  
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).  
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).  
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).  
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).  
+*Khi khách đặt hàng, Checkout gọi Orders. Orders ghi đơn vào PostgreSQL rồi gửi sự kiện đến Amazon SQS theo mũi tên đỏ nét đứt.*
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng  
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).  
+#### 3.1. Kiến trúc ứng dụng
 
-### 7. Đánh giá rủi ro  
-*Ma trận rủi ro*  
-- Mất mạng: Ảnh hưởng trung bình, xác suất trung bình.  
-- Hỏng cảm biến: Ảnh hưởng cao, xác suất thấp.  
-- Vượt ngân sách: Ảnh hưởng trung bình, xác suất thấp.  
+Mỗi dịch vụ có một Deployment để Kubernetes quản lý các Pod và một Service để cung cấp địa chỉ truy cập nội bộ ổn định. UI gọi bốn API qua tên Service. Khi Kubernetes thay thế Pod, địa chỉ IP của Pod có thể thay đổi nhưng tên Service vẫn giữ nguyên.
 
-*Chiến lược giảm thiểu*  
-- Mạng: Lưu trữ cục bộ trên Raspberry Pi với Docker.  
-- Cảm biến: Kiểm tra định kỳ, dự phòng linh kiện.  
-- Chi phí: Cảnh báo ngân sách AWS, tối ưu dịch vụ.  
+**Công nghệ và trách nhiệm của từng dịch vụ**
 
-*Kế hoạch dự phòng*  
-- Quay lại thu thập thủ công nếu AWS gặp sự cố.  
-- Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.  
+| Dịch vụ | Công nghệ | Trách nhiệm và dữ liệu |
+| --- | --- | --- |
+| UI | Java, Spring Boot | Hiển thị cửa hàng và gọi bốn API nội bộ qua Kubernetes Service. |
+| Catalog | Go, RDS for MySQL | Tra cứu sản phẩm trong cơ sở dữ liệu `catalogdb`. |
+| Carts | Java, Spring Boot, DynamoDB | Cập nhật số lượng trong bảng `Items` và tìm giỏ theo mã khách. |
+| Checkout | Node.js, NestJS, ElastiCache for Redis OSS | Giữ thông tin phiên giữa các màn hình giao hàng và xác nhận. |
+| Orders | Java, Spring Boot, RDS for PostgreSQL, Amazon SQS | Ghi đơn vào `ordersdb`, hỗ trợ tra cứu theo mã và gửi sự kiện để xử lý tiếp. |
 
-### 8. Kết quả kỳ vọng  
-*Cải tiến kỹ thuật*: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.  
-*Giá trị dài hạn*: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.
+**Ví dụ khi cập nhật Catalog.** Nhóm thay phiên bản image trong Deployment của Catalog và theo dõi trạng thái Pod mới. UI vẫn gọi `http://catalog`. Sau khi Pod sẵn sàng, nhóm kiểm tra lại danh sách sản phẩm để xác nhận cả kết nối đến MySQL.
+
+#### 3.2. Hạ tầng và luồng hoạt động trên AWS
+
+VPC trải trên ba vùng sẵn sàng tại Bắc Virginia. Cấu hình thử nghiệm dùng một máy EC2 On-Demand và ba máy Spot. Hai cơ sở dữ liệu RDS đều chạy Single-AZ.
+
+1. **Mở cửa hàng.** Trình duyệt gửi HTTP đến Application Load Balancer (ALB) công khai ở cổng 80. AWS Load Balancer Controller đọc Ingress để cấu hình ALB chuyển yêu cầu trực tiếp đến IP của Pod UI ở cổng 8080.
+2. **Chọn sản phẩm.** UI lấy thông tin từ Catalog. Khi khách thêm hàng, Carts ghi vào DynamoDB qua Gateway Endpoint của VPC.
+3. **Xác nhận thông tin.** Checkout lưu phiên trong Redis để khách có thể chuyển qua các bước giao hàng và thanh toán mô phỏng.
+4. **Đặt hàng.** Checkout gọi Orders. Orders ghi đơn vào PostgreSQL và gửi sự kiện đến Amazon SQS. UI hiển thị mã đơn để khách lưu lại.
+5. **Tra cứu.** Người vận hành dùng mã trên màn hình để đối chiếu với Orders API, sau đó kiểm tra lại giỏ hàng và hàng đợi.
+
+**Lựa chọn mạng.** Các node dùng chung một NAT Gateway tại `us-east-1a` để gọi API công khai của SQS và Secrets Manager. Hai Gateway Endpoint dành cho DynamoDB và S3 định tuyến lưu lượng cùng vùng đến hai dịch vụ này mà không đi qua NAT. Khi NAT gặp sự cố, việc gửi sự kiện hoặc lấy thông tin đăng nhập mới có thể bị gián đoạn.
+
+#### 3.3. Quyền truy cập và bảo vệ dữ liệu
+
+- **Quyền ứng dụng.** EKS Pod Identity liên kết các ServiceAccount cần truy cập AWS với IAM Role tương ứng. Carts được thao tác trên bảng giỏ hàng. Catalog và Orders được đọc thông tin đăng nhập. Orders có thêm quyền gửi tin đến SQS.
+- **Thông tin đăng nhập.** Terraform dùng `password_wo` khi tạo RDS. Khi Pod khởi động, AWS Secrets and Configuration Provider (ASCP) và Secrets Store CSI Driver đọc một secret dùng chung trong môi trường thử, rồi đồng bộ thành `catalog-db` và `orders-db`.
+- **Kết nối mạng.** Các Security Group đích cho phép kết nối từ Security Group của EKS đến MySQL trên cổng 3306, PostgreSQL trên cổng 5432 và Redis trên cổng 6379.
+
+### 4. Phương án triển khai
+
+**Quản lý hạ tầng.** Nhóm chia mã Terraform thành bốn phần để tạo nơi lưu trạng thái, mạng VPC, cụm EKS và các dịch vụ dữ liệu. Mỗi phần có một tệp trạng thái riêng trên Amazon S3. Nhóm kiểm tra `terraform plan` trước khi áp dụng thay đổi.
+
+**Cấu hình cụm EKS.** Hai nhóm máy EC2 chạy trong các subnet riêng. AWS Load Balancer Controller quản lý ALB theo Ingress. Pod Identity Agent và Secrets Store CSI Driver hỗ trợ cấp quyền và cung cấp thông tin đăng nhập cho ứng dụng.
+
+**Triển khai ứng dụng.** Nhóm đối chiếu địa chỉ cơ sở dữ liệu với đầu ra Terraform, cập nhật ConfigMap, sau đó dùng `kubectl` để áp dụng các manifest Kubernetes. Mỗi dịch vụ có thể được cập nhật riêng bằng manifest tương ứng.
+
+**Kiểm tra và bàn giao.** Nhóm kiểm tra trạng thái Deployment, đích của ALB và kết nối đến các dịch vụ dữ liệu. Tài liệu bàn giao hướng dẫn cách lặp lại các bước này, chạy thử một giao dịch và dọn tài nguyên.
+
+### 5. Lộ trình và mốc nghiệm thu
+
+| Thời gian | Giai đoạn | Kết quả cần có |
+| --- | --- | --- |
+| 01/10 – 01/11/2026 | Chuẩn bị | Xác định quyền truy cập AWS, cấu trúc mạng và nơi lưu trạng thái hạ tầng. |
+| 02/11 – 06/12 | Thiết kế | Xác định cách năm dịch vụ kết nối với nhau, quyền truy cập và nhu cầu lưu trữ. |
+| 07/12 – 13/12 | Xây dựng hạ tầng | Hoàn thành S3, VPC và các subnet cho ứng dụng. |
+| 14/12 – 19/12 | Tích hợp | Dựng EKS, kết nối dịch vụ dữ liệu và triển khai UI. |
+| 20/12 | Đánh giá | Kiểm tra cả năm Deployment, xác nhận kết nối qua ALB và thử đặt hàng. |
+
+### 6. Dự toán chi phí
+
+Nhóm đề xuất chỉ mở môi trường trong thời gian thử nghiệm. Bảng dưới đây so sánh một phiên bốn giờ với phương án duy trì liên tục 730 giờ tại `us-east-1`. Các con số là dự toán theo cấu hình mẫu.
+
+| Hạng mục | Cơ sở tính | 4 giờ (USD) | 730 giờ (USD) |
+| --- | --- | ---: | ---: |
+| EKS | Một cụm còn thời hạn hỗ trợ tiêu chuẩn | 0,40 | 73,00 |
+| EC2 | Một `t3.small` On-Demand và ba máy Spot | 0,20 | 37,08 |
+| EBS | Bốn ổ gốc 20 GiB, giả định gp3 | 0,04 | 6,40 |
+| RDS | MySQL `db.t3.micro`, PostgreSQL `db.t4g.micro`, mỗi máy 20 GiB gp3, Single-AZ | 0,16 | 28,69 |
+| ElastiCache | Một node Redis OSS `cache.t3.micro` | 0,07 | 12,41 |
+| ALB | Một ALB, tải trung bình 0,1 LCU | 0,09 | 17,01 |
+| NAT Gateway | Một gateway, xử lý lần lượt 1 GB và 20 GB | 0,23 | 33,75 |
+| IPv4 công khai | Giả định ba địa chỉ cho ALB và một cho NAT | 0,08 | 14,60 |
+| S3, DynamoDB, SQS, Secrets Manager | Một secret, 0,1 GB trên S3 và 0,1 GB trên DynamoDB, cộng phí yêu cầu | < 0,01 | 0,53 |
+| **Tổng ước tính** | **Làm tròn sau khi cộng** | **1,27** | **223,48** |
+
+**Hai khoản cần theo dõi.** Riêng EKS và NAT Gateway chiếm khoảng 48% dự toán 730 giờ. Giảm số máy EC2 vẫn để lại hai khoản này. Sau khi lưu minh chứng và xác định dữ liệu cần giữ, nhóm sẽ dọn tài nguyên theo thứ tự phụ thuộc.
+
+[Giá Spot](https://aws.amazon.com/ec2/spot/pricing/) giả định là 0,010 USD/máy/giờ. Nếu giá tăng 0,005 USD/máy/giờ, ba máy chạy 730 giờ sẽ tốn thêm 10,95 USD. Dự toán chưa tính thuế, ưu đãi, CPU credit vượt mức, truyền dữ liệu giữa các vùng sẵn sàng, lưu lượng Internet đi ra và snapshot giữ lại.
+
+### 7. Rủi ro và phương án giảm thiểu
+
+| Rủi ro | Tác động | Phương án xử lý |
+| --- | --- | --- |
+| Cấu hình cũ sau khi tạo lại EKS hoặc RDS | Công cụ quản trị có thể trỏ sai cụm, hoặc ứng dụng mất kết nối dữ liệu. | Cập nhật kubeconfig, kiểm tra Pod Identity và đối chiếu ConfigMap với đầu ra Terraform. |
+| Máy Spot bị thu hồi khi cụm hết chỗ cho Pod | Mỗi dịch vụ chỉ có một bản sao. Pod thay thế có thể phải chờ. | Dự phòng dung lượng, tăng số bản sao và thử thay thế một node trước khi tăng tải. |
+| RDS Single-AZ hoặc Redis một node gặp sự cố | Khách có thể mất phiên hoặc tạm thời không tra được đơn. | Thử khôi phục RDS từ bản sao lưu. Đánh giá RDS Multi-AZ và bản sao Redis. |
+| HTTP công khai và hai dịch vụ dùng chung một secret | Dữ liệu thật có thể bị lộ nếu sử dụng cấu hình thử nghiệm. | Chỉ dùng dữ liệu giả. Bổ sung HTTPS và tách tài khoản, secret trước khi mở cho khách hàng. |
+
+### 8. Kết quả triển khai và hướng phát triển
+
+Ngày **20/12/2026**, nhóm triển khai năm microservice trên Amazon EKS với một máy EC2 On-Demand và ba máy Spot. Nhóm dùng một đơn hàng thử để kiểm tra sự phối hợp giữa các dịch vụ.
+
+| Tiêu chí | Kết quả ghi nhận |
+| --- | --- |
+| Khả năng chạy ứng dụng | Cả năm Deployment đều có 1/1 Pod sẵn sàng. Cụm đã đạt giới hạn 35 Pod, gồm 30 Pod hệ thống và 5 Pod ứng dụng. |
+| Kết nối qua ALB | Trang chủ trả HTTP 200. Trang `/topology` cho thấy UI kết nối được cả bốn API nội bộ. |
+| Tích hợp dữ liệu | Khi truy cập UI qua `kubectl port-forward`, nhóm thêm một sản phẩm vào giỏ. DynamoDB và phiên Checkout trên Redis cùng ghi nhận số lượng 1. Orders API trả đúng một đơn trùng mã xác nhận. |
+| Gửi sự kiện | Số tin khả dụng ước tính trên SQS tăng từ 0 lên 1. Nhóm chưa kiểm tra nội dung tin. |
+
+**Ưu tiên tiếp theo là kiểm chứng khả năng triển khai lại và cập nhật độc lập.** Nhóm cần dựng lại môi trường từ mã cấu hình, dự phòng chỗ cho Pod mới, thử thay phiên bản UI và chạy lại giao dịch qua ALB. Trong lúc cập nhật UI, nhóm sẽ theo dõi lỗi HTTP và đối chiếu phiên bản của bốn dịch vụ còn lại.
