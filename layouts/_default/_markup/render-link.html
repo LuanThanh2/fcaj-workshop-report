@@ -1,7 +1,23 @@
 {{- $href := partial "markdown-image-url.html" .Destination -}}
-{{- if and (not (urls.Parse .Destination).IsAbs) (hasSuffix .Destination "/") -}}
-  {{- with .Page.GetPage .Destination -}}
-    {{- $href = .RelPermalink -}}
+{{- $url := urls.Parse .Destination -}}
+{{- if and (not $url.IsAbs) (not $url.Host) -}}
+  {{- /* VS Code opens the named Markdown file. Hugo resolves its directory in the current language. */ -}}
+  {{- $dir := replaceRE `_index(\.vi)?\.md$` "" $url.Path -}}
+  {{- if hasSuffix $dir "/" -}}
+    {{- $page := .Page.GetPage $dir -}}
+    {{- if $page -}}
+      {{- $href = $page.RelPermalink -}}
+      {{- with $url.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
+      {{- with $url.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+    {{- else if ne $dir $url.Path -}}
+      {{- /* An optional section (e.g. a local blog) can be absent in a checkout. */ -}}
+      {{- warnf "Missing page %s linked from %s" .Destination .Page.File.Path -}}
+      {{- $href = "" -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
-<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>{{- "" -}}
+{{- if $href -}}
+  <a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- else -}}
+  {{- .Text | safeHTML -}}
+{{- end -}}

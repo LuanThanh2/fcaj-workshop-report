@@ -284,3 +284,14 @@ body[data-url*="/2-proposal/"] #body-inner td a {
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Keep full event photos and their captions together on small screens. */
+#body-inner p:has(img[src*="/images/4-EventParticipated/"]) {
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+#body-inner img[src*="/images/4-EventParticipated/"] {
+  max-height: min(72vh, 44rem);
+  margin: 1.5rem auto 0.5rem;
+}

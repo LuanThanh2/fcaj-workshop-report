@@ -6,39 +6,31 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-## Điều em có thể tự kiểm tra sau năm bài thực hành
+Em tham gia chương trình thực tập First Cloud AI Journey (FCAJ) của AWS từ ngày 01/10/2026 đến ngày 31/12/2026. Trong thời gian thực tập, em có cơ hội tìm hiểu các dịch vụ AWS và vận dụng kiến thức đã học ở trường vào dự án của nhóm. Với mong muốn trở thành kỹ sư DevOps, em đặc biệt quan tâm đến cách quản lý hạ tầng trên AWS và tự động hóa việc triển khai ứng dụng.
 
-Lúc bắt đầu, thấy dòng `Apply complete!` là em nghĩ đã xong một bài. Đến lúc triển khai Retail Store, em mới thấy khó nhất là biết mình cần kiểm tra thêm điều gì. Có lần Terraform tạo IAM Role thành công nhưng em vẫn chưa biết ServiceAccount của ứng dụng nằm ở đâu. Có lúc K9s hiện đủ ba node Ready mà cụm chỉ còn hai chỗ cho bốn Pod.
+Qua quá trình làm việc cùng các bạn, em học được cách sắp xếp thời gian, chia sẻ ý kiến và phối hợp để hoàn thành công việc chung. Em cũng cố gắng tuân thủ nội quy, hoàn thành nhiệm vụ đúng hạn và lắng nghe góp ý để cải thiện cách làm việc của mình.
 
-Đến ngày 20/12/2026, em đã theo được đường đi của một giao dịch từ UI qua các dịch vụ phía sau. Em đối chiếu số lượng trong giỏ, phiên Checkout và mã đơn đọc lại qua Orders. Em cũng hiểu vì sao chỉ nhìn số tin trên SQS thì chưa thể kết luận đơn đã được xử lý ở phía nhận.
+Nhìn lại quá trình học tập và làm việc, em xin tự đánh giá bản thân theo các tiêu chí dưới đây.
 
-### Đối chiếu với công việc đã làm
+### Bảng tự đánh giá
 
-Các mức dưới đây là tự đánh giá sơ bộ dựa trên bài thực hành 01–05. Những tiêu chí cần ý kiến của người làm việc cùng hoặc nhật ký tham dự được tách riêng.
+<div class="scroll" style="overflow-x:auto">
 
-| Tiêu chí | Mức | Căn cứ |
-| --- | --- | --- |
-| Kiến thức và kỹ năng chuyên môn | Khá | Em giải thích được cách bốn state Terraform liên kết với nhau và cách một yêu cầu đi từ ALB đến Pod. Em cần luyện thêm cách ước lượng tài nguyên trước khi triển khai. |
-| Khả năng học hỏi | Tốt | Từ thắc mắc về bảng định tuyến AWS tạo sẵn, em đã phân biệt được tuyến local, tuyến qua NAT và tuyến đến DynamoDB. |
-| Chủ động | Khá | Em đề xuất gom cấu hình tài nguyên phát sinh phí và dùng `lab.tfvars`. Em còn cần đối chiếu dự toán với số liệu sau khi kết thúc mỗi buổi. |
-| Tinh thần trách nhiệm với sản phẩm | Khá | Em kiểm tra tới mã đơn và giỏ sau giao dịch. Phần xử lý sự kiện sau SQS vẫn ngoài phạm vi kiểm thử. |
-| Tính cầu tiến | Khá | Em đã thay đổi cách tổ chức route của public và private subnet, rồi kiểm tra lại plan khi tuyến cũ cần import. |
-| Giao tiếp kỹ thuật | Khá | Em có thể dùng ví dụ Catalog và MySQL để giải thích quyền truy cập. Em cần tập trình bày ngắn hơn khi chuyển từ sơ đồ sang mã. |
-| Tư duy giải quyết vấn đề | Khá | Em biết tách lỗi kubeconfig, DNS và timeout khi truy cập EKS. Khi gặp tình huống mới, em vẫn cần tham khảo tài liệu và hướng dẫn. |
-| Đóng góp vào dự án | Khá | Em đã cấu hình hạ tầng, áp dụng manifest và đối chiếu kết quả trên AWS cùng K9s. Ứng dụng dùng image mẫu của AWS. Em có sử dụng trợ lý AI để hỗ trợ viết mã, xử lý lỗi và kiểm thử. |
+| STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
+| :---: | --- | --- | :---: | :---: | :---: |
+| 1 | Kiến thức chuyên môn | Vận dụng kiến thức đã học và sử dụng công cụ phù hợp với công việc. | ☐ | ✅ | ☐ |
+| 2 | Khả năng tự học và nghiên cứu | Tự tìm tài liệu, tiếp thu kiến thức mới và áp dụng vào thực tế. | ✅ | ☐ | ☐ |
+| 3 | Tính chủ động trong công việc | Chủ động nhận nhiệm vụ và đề xuất cách thực hiện. | ☐ | ✅ | ☐ |
+| 4 | Kỷ luật và tuân thủ quy định | Tuân thủ nội quy, quy trình làm việc và thời hạn được giao. | ✅ | ☐ | ☐ |
+| 5 | Kỹ năng giao tiếp | Trình bày ý kiến rõ ràng, lắng nghe và tiếp thu góp ý. | ☐ | ✅ | ☐ |
+| 6 | Làm việc nhóm | Chia sẻ thông tin, phối hợp và hỗ trợ các thành viên trong nhóm. | ✅ | ☐ | ☐ |
+| 7 | Năng lực giải quyết vấn đề | Xác định nguyên nhân, đề xuất giải pháp và kiểm tra kết quả. | ☐ | ✅ | ☐ |
+| 8 | Đóng góp cho Workshop | Tham gia xây dựng nội dung, kiểm thử và hoàn thiện tài liệu hướng dẫn. | ☐ | ✅ | ☐ |
 
-### Kỷ luật, hợp tác và tác phong
+</div>
 
-Về **kỷ luật**, em cần duy trì việc ghi lại giờ bắt đầu, thời điểm dọn tài nguyên và kết quả kiểm tra sau buổi lab. Về **hợp tác**, một việc em có thể chuẩn bị tốt hơn là ghi rõ các đầu ra người tiếp theo phải dùng khi EKS hoặc RDS được tạo lại. Về **ứng xử chuyên nghiệp**, em cần rà kỹ ảnh chụp và log trước khi chia sẻ, nhất là thông tin quản trị và địa chỉ nội bộ. Các nhận xét này chỉ phản ánh cách em thực hiện dự án. Việc đánh giá chuyên cần và phối hợp nhóm cần dựa trên trải nghiệm trực tiếp.
+### Những điểm cần cải thiện
 
-### Nhìn lại và chọn việc cần cải thiện
-
-Em tự đánh giá phần kỹ thuật ở mức **Khá**. Phần em tự tin nhất là lần theo một giao dịch và chỉ ra bằng chứng ở từng bước. Phần em còn phụ thuộc vào hướng dẫn là lên kế hoạch sức chứa và xử lý tình huống khi cụm hết chỗ.
-
-Trong lần thực hành tới, em muốn tự làm ba việc có kết quả kiểm tra rõ ràng.
-
-1. Trước khi chọn loại máy, lập bảng số chỗ Pod cho hệ thống, ứng dụng và một lần cập nhật. So bảng dự kiến với `allocatable.pods` trên từng node.
-2. Dựng lại cụm từ cấu hình đã lưu, ghi thời gian đến khi `verify.sh` chạy thành công và liệt kê những chỗ phải đổi endpoint thủ công.
-3. Tách tài khoản DB dùng cho Catalog và Orders. Thử trong môi trường riêng để xác minh từng ứng dụng chỉ đọc được thông tin mà nó cần.
-
-[Nhật ký thực tập](../1-worklog/) · [Kết quả giao dịch](../5-workshop/5.7-verify/) · [Chia sẻ và góp ý](../7-feedback/)
+- Trước khi chọn số lượng máy cho cụm EKS, em cần tính cả số Pod hệ thống và số Pod phát sinh khi cập nhật ứng dụng.
+- Sau mỗi buổi thực hành, em cần đối chiếu chi phí thực tế với dự toán và kiểm tra lại những tài nguyên còn tính phí.
+- Khi trao đổi với nhóm về một lỗi, em cần trình bày ngắn gọn hiện tượng, các bước đã thử và phần cần hỗ trợ.

@@ -1,60 +1,98 @@
 ---
-title: "Stage 04 · Connecting data services"
+title: "Configure data services"
 date: 2026-12-20T00:00:00+07:00
 weight: 5
 chapter: false
 pre: " <b> 5.5. </b> "
 ---
 
-### Prepare database credentials
+### Step 1. Prepare the database credentials
 
-In us-east-1, go to Secrets Manager → Store a new secret → Other type of secret. Check `c6_03_catalog_rds_mysql_credentials.tf` first. The lab expects `retailstore-db-secret-1` with `username` and `password`. Match `username` to `local.catalog_db_username` and generate a password supported by both database engines. If the secret exists, check access and the name first. Avoid overwrites. Keep credentials out of screenshots and Git.
+We need two databases. Catalog reads products from MySQL, and Orders saves purchases in PostgreSQL. The two services share one secret in this lab.
 
-Enable the five stage 04 `lab.tfvars` switches for Catalog, Carts, Checkout, PostgreSQL and SQS. Verify the EKS remote state corresponds to the current cluster.
+1. Open [AWS Secrets Manager](https://console.aws.amazon.com/secretsmanager/home?region=us-east-1) in Northern Virginia. Choose **Store a new secret → Other type of secret**.
+2. Under Key/value pairs, add `username` and `password`. Match the username to `local.catalog_db_username` in stage 04's `c6_03` file. Generate a random password accepted by both engines.
+3. Choose **Next**, enter retailstore-db-secret-1 and select **Store**. If it already exists, check its name and keys before reusing it. Keep values out of screenshots.
 
-```hcl
-enable_catalog_rds     = true
-enable_cart_dynamodb   = true
-enable_checkout_redis  = true
-enable_orders_postgres = true
-enable_orders_sqs      = true
-```
+### Why do we read the secret twice?
 
-```bash
-cd "$DATA" || exit 1
-terraform init
-terraform fmt -check -recursive
-terraform validate
-terraform plan -var-file=lab.tfvars
-```
+![Terraform uses the secret during RDS creation. ASCP and CSI provide credentials at Pod startup](../../../static/images/5-Workshop/retail-store/guide-secret-en.svg)
 
-Review the plan and charges. Both RDS instances are Single-AZ with 20 GiB each in private DB subnets. Check `publicly_accessible = false`. Database security groups admit the EKS security group on the corresponding ports for MySQL 3306, Redis 6379 and PostgreSQL 5432.
+- During database creation, Terraform reads the password temporarily and passes it to RDS through `password_wo`.
+- At application startup, ASCP retrieves the secret using each service's permissions. When a Pod mounts its volume, the CSI driver synchronizes credentials to `catalog-db` and `orders-db`.
 
-```bash
-terraform apply -var-file=lab.tfvars
-terraform output -raw catalog_rds_endpoint
-terraform output -raw checkout_redis_endpoint
-terraform output -raw orders_rds_postgresql_endpoint
-terraform output -raw orders_rds_postgresql_db_name
-terraform output -raw orders_sqs_queue_name
-terraform output -raw cart_configmap_yaml
-aws eks list-pod-identity-associations --cluster-name "$CLUSTER" \
-  --region "$AWS_REGION" --namespace default --query 'associations[].serviceAccount'
-```
+### Step 2. Create the data stores
 
-Compare the following values under stage 05 `02_RetailStore_Microservices`. The PostgreSQL endpoint includes its port. Carts uses the AWS SDK regional endpoint. Leave the endpoint override empty.
+Open a terminal in `04_AWS_Data_Plane_terraform-manifests`. Use the bucket name confirmed in [section 5.3](../5.3-Network/_index.md) so Terraform reads the VPC and EKS cluster we just created.
 
-| Service | Target file | Value |
-| --- | --- | --- |
-| Catalog | `01_catalog/05_catalog_mysql_externalname_service.yaml` | `catalog_rds_endpoint` |
-| Carts | `02_cart/02_cart_configmap.yaml` | `cart_configmap_yaml` · Items · us-east-1 |
-| Checkout | `03_checkout/02_checkout_configmap.yaml` | `redis://<host>:6379` |
-| Orders | `04_orders/02_orders_configmap.yaml` | `<host>:5432` · ordersdb · `orders_sqs_queue_name` |
+| File | What to check |
+| --- | --- |
+| `c1_versions.tf` | Set `bucket` for the data services state. Keep `key = "retail-persistent-endpoints/dev/terraform.tfstate"`. |
+| `c4_datasources_and_locals.tf` | Set `state_bucket` to the same bucket name. The `c3_01_vpc_remote_state.tf` and `c3_02_eks_remote_state.tf` files use it to read the VPC and EKS states. |
+| `terraform.tfvars` | Match `aws_region`, `environment_name` and `business_division` to the EKS configuration. This workshop uses `us-east-1`, `dev` and `retail`, respectively. |
+| `lab.tfvars` | Check that all five flags in the template are `true` to create MySQL, DynamoDB, Redis, PostgreSQL and SQS. |
 
-**Checkpoint.** RDS and Redis are Available, Items is Active, the queue exists and associations match `catalog`, `carts` and `orders`. An association can precede a ServiceAccount. Recheck after cluster replacement. Terraform reads credentials ephemerally during provisioning. ASCP supplies them when the Pod mounts the volume.
+Review the plan to confirm that both DBs are Single-AZ, have 20 GiB each and have public access disabled. Make sure no other environment owns the resource names.
 
-[Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html) · [Pod Identity association](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-association.html)
+{{< lab-commands "stores" "Review the configuration and data store plan" >}}
 
-In EC2 → Security Groups, open the RDS MySQL inbound rules. `security_group_id` identifies the group receiving the rule. `referenced_security_group_id` identifies its allowed source group. Verify the source group is attached to the node network interface in this lab.
+{{< lab-commands "roles" "Apply the plan and list Pod Identity associations" >}}
 
-[Check the cart and order data in step 5.7](../5.7-verify/)
+#### Check the two Amazon RDS databases
+
+In the AWS Console, open **Aurora and RDS → Databases**. Find mydb3 for Catalog and orders-postgres-db for Orders. When both show Available, we can check the connection settings.
+
+![Both Retail Store databases show Available on the Databases page](../../../static/images/5-Workshop/retail-store/guide-rds-instances.png)
+
+Choose **mydb3 → Connectivity & security**. Under Connect using, choose Endpoints and expand Additional configurations. Check that the VPC is dev-vpc and Publicly accessible is No.
+
+![The MySQL instance belongs to the lab VPC and public access is disabled](../../../static/images/5-Workshop/retail-store/guide-rds-private.png)
+
+Repeat the check for orders-postgres-db. Both services connect from within the VPC.
+
+#### Find the cart table in DynamoDB
+
+Open **DynamoDB → Tables** and find Items. Check for Active under Status and id (S) under Partition key. The S indicates a string key.
+
+![The Tables menu and the active Items table with its id partition key](../../../static/images/5-Workshop/retail-store/guide-dynamodb-items.png)
+
+Open **Items → Indexes**, scroll to Global secondary indexes and find idx_global_customerId. Carts uses this index to look up a customer's cart items by customer ID.
+
+![The active idx_global_customerId index uses customerId as its partition key](../../../static/images/5-Workshop/retail-store/guide-dynamodb-gsi.png)
+
+#### Check session storage and the queue
+
+- In ElastiCache, locate retail-dev-checkout-redis. Wait for the Redis OSS node to become Available before starting Checkout.
+- In **SQS → Queues**, find retail-dev-orders-queue in Northern Virginia. We will check this queue again after placing an order.
+
+### Step 3. Check access from EKS
+
+Under **EC2 → Security Groups**, choose retail-dev-rds-mysql-sg and open **Inbound rules**. Find TCP 3306. The Source should match the Cluster security group we noted in [section 5.4](../5.4-EKS/_index.md).
+
+This allows the node running Catalog to connect to MySQL. Check PostgreSQL 5432 and Redis 6379 in the same way.
+
+Next, open **EKS → Clusters → retail-dev-eksdemo1 → Access**. Under Pod Identity associations, look for `catalog`, `carts` and `orders` in the `default` namespace. We can create these IAM associations before deploying Pods.
+
+### Step 4. Point each service to its data store
+
+When a shopper adds a car to the cart, Carts needs to find the Items table. The screenshot shows what to look for on Topology once the application is running.
+
+![Carts using DynamoDB and the Items table during the lab](../../../static/images/5-Workshop/retail-store/guide-cart-table.png)
+
+{{< lab-commands "config" "Read connection details and resource names from Terraform" >}}
+
+Open 05 → 02_RetailStore_Microservices. Compare the four configuration files with the outputs and update them as needed.
+
+<details>
+<summary>Which values go in each file?</summary>
+
+| File | Value |
+| --- | --- |
+| `01_catalog/05_catalog_mysql_externalname_service.yaml` | Set `spec.externalName` to the MySQL hostname without a port. Catalog uses `catalog-mysql:3306`. |
+| `02_cart/02_cart_configmap.yaml` | Follow `cart_configmap_yaml`. Use `Items` in `us-east-1`, disable table creation and leave the endpoint empty. |
+| `03_checkout/02_checkout_configmap.yaml` | Set `RETAIL_CHECKOUT_PERSISTENCE_REDIS_URL` to `redis://HOST:6379`. |
+| `04_orders/02_orders_configmap.yaml` | Use the PostgreSQL endpoint with `:5432`, database `ordersdb` and the queue name for `RETAIL_ORDERS_MESSAGING_SQS_TOPIC`. |
+
+</details>
+
+If a database was recreated, retrieve its new address before [deploying the application](../5.6-App/_index.md).

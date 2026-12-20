@@ -24,32 +24,41 @@ pre: " <b> 4. </b> "
 
 Ở mỗi sự kiện, em ghi lại những nội dung mình quan tâm và cách áp dụng vào quá trình thực tập.
 
-### [Event 1](4.1-Event1/)
-&emsp;**Tên sự kiện:** First Cloud AI Journey (FCAJ) Program Kick-off
+### [Event 1](4.1-Event1/_index.vi.md)
+&emsp;Tên sự kiện: First Cloud AI Journey (FCAJ) Program Kick-off
 
-&emsp;**Thời gian:** 08:30 ngày 26/09/2026
+&emsp;Thời gian: 08:30 ngày 26/09/2026
 
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+&emsp;Địa điểm: Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
 
-&emsp;**Vai trò trong sự kiện:** Người tham dự 
+&emsp;Vai trò trong sự kiện: Người tham dự
 
 
 
-### [Event 2](4.2-Event2/)
-&emsp;**Tên sự kiện:** First Cloud AI Journey (FCAJ) Meetup
+### [Event 2](4.2-Event2/_index.vi.md)
+&emsp;Tên sự kiện: First Cloud AI Journey: Weekly Meet Up
 
-&emsp;**Thời gian:** 09:00 – 12:00 ngày 24/10/2026
+&emsp;Thời gian: 09:00 – 12:00 ngày 24/10/2026
 
-&emsp;**Địa điểm:** Tầng 26, Bitexco Financial Tower, số 02 đường Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh
+&emsp;Địa điểm: Tầng 26, Bitexco Financial Tower, số 02 đường Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh
 
-&emsp;**Vai trò trong sự kiện:** Người tham dự
+&emsp;Vai trò trong sự kiện: Người tham dự
 
-### [Event 4](4.4-Event4/)
-&emsp;**Tên sự kiện:** AWS Student Community Day Vietnam 2026
+### [Event 3](4.3-Event3/_index.vi.md)
+&emsp;Tên sự kiện: First Cloud AI Journey (FCAJ) Meetup
 
-&emsp;**Thời gian:** Sáng thứ Bảy, ngày 21/11/2026 (kéo dài 3 tiếng)
+&emsp;Thời gian: 09:00 – 12:00 ngày 14/11/2026
 
-&emsp;**Địa điểm:** Tầng 26, Bitexco Financial Tower, số 02 đường Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh
+&emsp;Địa điểm: Tầng 26, Bitexco Financial Tower, số 02 đường Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh
 
-&emsp;**Vai trò trong sự kiện:** Người tham dự
+&emsp;Vai trò trong sự kiện: Người tham dự
+
+### [Event 4](4.4-Event4/_index.vi.md)
+&emsp;Tên sự kiện: AWS Student Community Day Vietnam 2026
+
+&emsp;Thời gian: Sáng thứ Bảy, ngày 21/11/2026 (kéo dài 3 tiếng)
+
+&emsp;Địa điểm: Tầng 26, Bitexco Financial Tower, số 02 đường Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh
+
+&emsp;Vai trò trong sự kiện: Người tham dự
 

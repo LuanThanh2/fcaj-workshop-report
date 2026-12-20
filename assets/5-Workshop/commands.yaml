@@ -1,0 +1,239 @@
+bucket:
+- lang: bash
+  code: |-
+    terraform init
+    terraform validate
+    terraform plan
+create:
+- lang: bash
+  code: |-
+    terraform apply
+    terraform output -raw tfstate_bucket_id
+backend:
+- lang: hcl
+  code: |-
+    backend "s3" {
+      bucket       = "YOUR_STATE_BUCKET"
+      key          = "bootstrap/dev/terraform.tfstate"
+      region       = "us-east-1"
+      encrypt      = true
+      use_lockfile = true
+    }
+- lang: bash
+  code: |-
+    terraform init -migrate-state
+    terraform state list
+    terraform plan
+vpc:
+- lang: bash
+  code: |-
+    terraform init
+    terraform validate
+    terraform plan -var-file=lab.tfvars
+    terraform apply -var-file=lab.tfvars
+    terraform output -raw vpc_id
+    terraform output -json public_subnet_ids | jq length
+    terraform output -json private_subnet_ids | jq length
+eks:
+- lang: hcl
+  code: |-
+    enable_eks_cluster        = true
+    enable_ondemand_nodegroup = true
+    enable_spot_nodegroup     = true
+    spot_desired_size         = 3
+    enable_eks_addons         = false
+- lang: bash
+  code: |-
+    terraform init
+    terraform validate
+    terraform plan -var-file=lab.tfvars
+    terraform apply -var-file=lab.tfvars
+    terraform output -raw eks_cluster_name
+context:
+- lang: bash
+  code: |-
+    aws eks update-kubeconfig --name retail-dev-eksdemo1 --region us-east-1 \
+      --alias retail-dev-eksdemo1
+    kubectl config current-context
+    kubectl get nodes -L eks.amazonaws.com/capacityType
+addons:
+- lang: bash
+  code: |-
+    terraform plan -var-file=lab.tfvars
+    terraform apply -var-file=lab.tfvars
+    kubectl -n kube-system get deployment,daemonset
+    kubectl get csidriver
+    kubectl get crd secretproviderclasses.secrets-store.csi.x-k8s.io
+    kubectl get nodes -o custom-columns='NODE:.metadata.name,PODS:.status.allocatable.pods'
+    kubectl get pods -A -o json | jq '[.items[] | select(.spec.nodeName != null)
+      | select(.status.phase != "Succeeded" and .status.phase != "Failed")] | length'
+stores:
+- lang: hcl
+  code: |-
+    enable_catalog_rds     = true
+    enable_cart_dynamodb   = true
+    enable_checkout_redis  = true
+    enable_orders_postgres = true
+    enable_orders_sqs      = true
+- lang: bash
+  code: |-
+    terraform init
+    terraform validate
+    terraform plan -var-file=lab.tfvars
+roles:
+- lang: bash
+  code: |-
+    terraform apply -var-file=lab.tfvars
+    terraform output -raw eks_cluster_name
+    aws eks list-pod-identity-associations --cluster-name retail-dev-eksdemo1 \
+      --region us-east-1 --namespace default \
+      --query 'associations[].serviceAccount' --output table
+config:
+- lang: bash
+  code: |-
+    terraform output -raw catalog_rds_endpoint
+    terraform output -raw cart_configmap_yaml
+    terraform output -raw checkout_redis_endpoint
+    terraform output -raw orders_rds_postgresql_endpoint
+    terraform output -raw orders_rds_postgresql_db_name
+    terraform output -raw orders_sqs_queue_name
+dryrun:
+- lang: bash
+  code: |-
+    kubectl config current-context
+    kubectl -n default apply --dry-run=server -R \
+      -f 01_secretproviderclass/ -f 02_RetailStore_Microservices/ -f 03_ingress/
+backendpods:
+- lang: bash
+  code: |-
+    kubectl -n default apply -f 01_secretproviderclass/
+    kubectl -n default get secretproviderclass
+    kubectl -n default apply -f 02_RetailStore_Microservices/01_catalog/05_catalog_mysql_externalname_service.yaml
+    kubectl -n default apply -f 02_RetailStore_Microservices/01_catalog/ \
+      -f 02_RetailStore_Microservices/02_cart/ \
+      -f 02_RetailStore_Microservices/04_orders/
+    for app in catalog carts orders; do
+      kubectl -n default rollout status "deployment/$app" --timeout=300s || break
+    done
+checkout:
+- lang: bash
+  code: |-
+    kubectl -n default get secret catalog-db orders-db -o name
+    kubectl -n default apply -f 02_RetailStore_Microservices/03_checkout/
+    kubectl -n default rollout status deployment/checkout --timeout=300s
+ui:
+- lang: bash
+  code: |-
+    kubectl -n default apply -f 02_RetailStore_Microservices/05_ui/
+    kubectl -n default rollout status deployment/ui --timeout=300s
+    kubectl -n default get deployment,pod,svc
+ingress:
+- lang: bash
+  code: |-
+    kubectl -n default apply -f 03_ingress/
+    kubectl -n default get ingress retail-store-http-ip-mode
+    kubectl -n default describe ingress retail-store-http-ip-mode
+url:
+- lang: bash
+  code: |-
+    ALB=$(kubectl -n default get ingress retail-store-http-ip-mode \
+      -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+    if [ -n "$ALB" ]; then
+      printf 'http://%s/\n' "$ALB"
+      curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' "http://$ALB/"
+    fi
+verify:
+- lang: bash
+  code: |-
+    kubectl config current-context
+    kubectl -n default get deployments ui catalog carts checkout orders
+    kubectl -n default get --raw \
+      '/api/v1/namespaces/default/services/http:catalog:http/proxy/catalog/size'
+sqs:
+- lang: bash
+  code: |-
+    QUEUE_URL=$(terraform -chdir=../04_AWS_Data_Plane_terraform-manifests output -raw orders_sqs_queue_url)
+    aws sqs get-queue-attributes --queue-url "$QUEUE_URL" \
+      --region us-east-1 --attribute-names ApproximateNumberOfMessages
+order:
+- lang: bash
+  code: |-
+    set -o pipefail
+    read -r -p 'Order ID: ' ORDER_ID
+    kubectl -n default get --raw \
+      '/api/v1/namespaces/default/services/http:orders:http/proxy/orders' |
+      jq --arg id "$ORDER_ID" '
+        if ($id | length) == 0 then error("Missing order ID")
+        else [.[] | select(.id == $id)] | length end'
+logs:
+- lang: bash
+  code: |-
+    kubectl -n default logs deployment/checkout --since=10m --tail=60
+    kubectl -n default logs deployment/orders --since=10m --tail=60
+    kubectl -n default get events --sort-by=.metadata.creationTimestamp
+    kubectl -n kube-system logs deployment/aws-load-balancer-controller \
+      --since=10m --tail=40
+latency:
+- lang: bash
+  code: |-
+    ALB=$(kubectl -n default get ingress retail-store-http-ip-mode \
+      -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+    if [ -n "$ALB" ]; then
+      for n in 1 2 3 4 5; do
+        curl -sS --max-time 12 -o /dev/null \
+          -w '%{http_code} %{time_total}\n' "http://$ALB/"
+        sleep 1
+      done
+    fi
+inventory:
+- lang: bash
+  code: |-
+    aws sts get-caller-identity
+    kubectl config current-context
+    kubectl -n default get ingress,svc,deploy
+    terraform -chdir=../04_AWS_Data_Plane_terraform-manifests state list
+    terraform -chdir=../03_EKS_terraform-manifests_with_addons state list
+    terraform -chdir=../02_VPC_terraform_manifests state list
+unalb:
+- lang: bash
+  code: |-
+    kubectl -n default delete -f 03_ingress/ --ignore-not-found
+unapp:
+- lang: bash
+  code: |-
+    kubectl -n default delete -f 02_RetailStore_Microservices/05_ui/ -f 02_RetailStore_Microservices/03_checkout/ --ignore-not-found
+    kubectl -n default delete -f 02_RetailStore_Microservices/04_orders/ -f 02_RetailStore_Microservices/02_cart/ \
+      -f 02_RetailStore_Microservices/01_catalog/ --ignore-not-found
+    kubectl -n default delete -f 01_secretproviderclass/ --ignore-not-found
+    kubectl -n default get ingress,deploy,svc
+checkdb:
+- lang: bash
+  code: |-
+    terraform -chdir=../04_AWS_Data_Plane_terraform-manifests plan -destroy -var-file=lab.tfvars
+undb:
+- lang: bash
+  code: terraform -chdir=../04_AWS_Data_Plane_terraform-manifests destroy -var-file=lab.tfvars
+unaddons:
+- lang: bash
+  code: |-
+    terraform -chdir=../03_EKS_terraform-manifests_with_addons plan -var-file=lab.tfvars
+    terraform -chdir=../03_EKS_terraform-manifests_with_addons apply -var-file=lab.tfvars
+uneks:
+- lang: bash
+  code: |-
+    terraform -chdir=../03_EKS_terraform-manifests_with_addons plan -destroy -var-file=lab.tfvars
+    terraform -chdir=../03_EKS_terraform-manifests_with_addons destroy -var-file=lab.tfvars
+unvpc:
+- lang: bash
+  code: |-
+    terraform -chdir=../02_VPC_terraform_manifests plan -destroy -var-file=lab.tfvars
+    terraform -chdir=../02_VPC_terraform_manifests destroy -var-file=lab.tfvars
+existing:
+- lang: bash
+  code: |-
+    terraform init
+    terraform state list
+    terraform plan
+forward:
+- lang: bash
+  code: kubectl -n default port-forward svc/ui 8080:80

@@ -1,53 +1,68 @@
 ---
-title: "Stage 03 · EKS and Pod permissions"
+title: "Create the EKS cluster"
 date: 2026-12-20T00:00:00+07:00
 weight: 4
 chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-### Cluster and worker nodes
+### Step 1. Create the cluster for Retail Store
 
-Set `admin_ipv4s` in `terraform.tfvars` to the approved public administrator IPv4 addresses. C7 appends /32. Check the cluster name built from division, environment and short name. Stage 05 `verify.sh` expects the context `retail-dev-eksdemo1`.
+We prepared three private subnets in the previous section. Now we will place the EC2 instances that run the application in those subnets and let Amazon EKS manage the Kubernetes control plane.
 
-For a **new lab**, enable `enable_eks_cluster`, `enable_ondemand_nodegroup` and `enable_spot_nodegroup` and set `spot_desired_size = 3` in `lab.tfvars`. Initially use `enable_eks_addons = false` to check the API before Helm installation. **Keep existing add-ons enabled** on an active cluster to avoid unintended removals.
+Open a terminal in `03_EKS_terraform-manifests_with_addons`. Enter the bucket name from [section 5.3](../5.3-Network/_index.md) in two places. Terraform writes the EKS state and reads the network settings from the VPC state.
 
-```bash
-cd "$EKS" || exit 1
-terraform init
-terraform fmt -check -recursive
-terraform validate
-terraform plan -var-file=lab.tfvars
-```
+| File | What to check |
+| --- | --- |
+| `c1_versions.tf` | Set `bucket` for the EKS backend. Keep `key = "eks/dev/terraform.tfstate"`. |
+| `c3_remote-state.tf` | Use the same `bucket` to read the VPC state. Keep the key starting with `vpc/`. |
+| `terraform.tfvars` | Replace the example in `admin_ipv4s` with the administrator’s public IPv4 address. The file `c7_eks_cluster.tf` adds `/32` automatically. Check `cluster_version` against the [supported EKS versions](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) in `us-east-1`. |
+| `lab.tfvars` | For a new cluster, enable the cluster and both node groups, set `spot_desired_size = 3`, and change `enable_eks_addons` from the template value of `true` to `false`. We will enable the add-ons in step 4 after connecting to the cluster. |
 
-Check the private node groups and review any replacements before confirming.
+> For a cluster with add-ons already installed, keep `enable_eks_addons = true` to avoid removing them.
 
-```bash
-terraform apply -var-file=lab.tfvars
-aws eks update-kubeconfig --region "$AWS_REGION" --name "$CLUSTER" \
-  --alias "$CLUSTER" --kubeconfig "$KUBECONFIG"
-kubectl config current-context
-kubectl get nodes -L eks.amazonaws.com/capacityType
-```
+{{< lab-commands "eks" "Configure and create a new cluster and two node groups" >}}
 
-Compare EKS Console → Clusters → Compute with K9s `:nodes`. The demo requests one On-Demand and three Spot instances. Spot capacity is variable. On an existing, correctly provisioned cluster, only refresh kubeconfig and run the checks.
+### Step 2. Check the cluster in the AWS Console
 
-### Add-ons
+Open [Amazon EKS](https://console.aws.amazon.com/eks/home?region=us-east-1#/clusters) → **Clusters** and select retail-dev-eksdemo1. Under Cluster info, wait until Status reads Active.
 
-For the new cluster, set `enable_eks_addons = true` and preserve the other switches. Review the plan before applying.
+![The retail-dev-eksdemo1 cluster and its Active status](../../../static/images/5-Workshop/retail-store/guide-eks-active.png)
 
-```bash
-terraform plan -var-file=lab.tfvars
-terraform apply -var-file=lab.tfvars
-kubectl -n kube-system get deploy,ds,pods
-kubectl get csidriver
-kubectl get nodes -o custom-columns='NAME:.metadata.name,PODS:.status.allocatable.pods'
-```
+Active confirms that the Kubernetes control plane is ready. To check networking, open **Networking** on the cluster page.
 
-Check CoreDNS, aws-node, kube-proxy, Pod Identity Agent, Load Balancer Controller, EBS CSI and Secrets Store CSI with ASCP. EBS CSI is installed for the lab. Orders uses RDS and the five application deployments do not require persistent volume claims.
+![VPC, three subnets and cluster security group fields on the EKS page](../../../static/images/5-Workshop/retail-store/guide-eks-net.png)
 
-**Troubleshooting.** For `localhost:8080` check context and KUBECONFIG. For `no such host` compare the endpoint against EKS and inspect DNS. For timeouts verify the network and approved /32. Providers in c12 get the endpoint and CA from Terraform. K9s reads kubeconfig. Check `kubectl describe pod` and Events for Pending reasons before scaling.
+Compare the VPC and three Subnets with section 5.3. Note the current Cluster security group. We will use it to verify access to MySQL. IDs can change after cluster recreation.
 
-[Kubeconfig](https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html) · [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html)
+### Step 3. Inspect the machines that will run the store
 
-[EKS architecture and budget](../../2-proposal/) · [Check Pod capacity](../5.7-verify/)
+First, check Cluster health and Node health issues. The two zeros show how many issues EKS reported when we took this screenshot.
+
+![EKS reported no cluster or node health issues at capture time](../../../static/images/5-Workshop/retail-store/guide-node-health.png)
+
+To see the actual machines, select **Compute → Node groups**. The On-Demand group maintains one instance. The Spot group requests three within a range of one to five. These bounds alone do not scale nodes in response to traffic.
+
+The command below sets the current kubectl context to `retail-dev-eksdemo1`. Check the context name before deploying.
+
+{{< lab-commands "context" "Connect kubectl and check each node’s capacity type" >}}
+
+Open K9s, type `:nodes` and press **Enter**. When capacity is available, look for 4 Ready nodes. After recreating a cluster, update kubeconfig so K9s connects to its new endpoint.
+
+### Step 4. Install add-ons and check Pod capacity
+
+In 03 → lab.tfvars, set `enable_eks_addons = true`. Review and apply the plan. In K9s, select the kube-system namespace and type `:pods`.
+
+{{< lab-commands "addons" "Install add-ons and check capacity" >}}
+
+- CoreDNS, aws-node and kube-proxy let Pods discover and reach services.
+- AWS Load Balancer Controller provisions the public entry point when we deploy the Ingress.
+- Pod Identity Agent, Secrets Store CSI Driver and ASCP provide access to credentials. EBS CSI supports volumes for Pods.
+
+Is there room for the store? During our lab, the four nodes had a combined limit of 35 Pods. System components used 30 slots.
+
+![Of the 35 slots, 30 were in use by system Pods and five remained for the store](../../../static/images/5-Workshop/retail-store/guide-pods-en.svg)
+
+That left 5 slots, one for each service. If a Pod stays Pending, open **Events** and check each node’s Pod limit, CPU and memory.
+
+[Next, set up storage for the store](../5.5-Data/_index.md).

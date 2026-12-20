@@ -8,23 +8,29 @@ pre: " <b> 5. </b> "
 
 ## Triển khai ứng dụng theo kiến trúc microservices trên Amazon EKS
 
-Trong workshop này, bạn sẽ dùng Terraform để tạo hạ tầng AWS, triển khai năm dịch vụ của Retail Store trên Amazon EKS và kiểm tra kết nối với các dịch vụ dữ liệu. Cuối cùng, bạn sẽ đặt một đơn thử để kiểm chứng kết quả. Bạn cần biết sử dụng Terminal và có quyền tạo tài nguyên trong tài khoản AWS thực hành.
+Khi mở cửa hàng, chúng ta thấy danh mục sản phẩm, giỏ hàng và trang thanh toán trên cùng một giao diện. Phía sau giao diện đó, năm dịch vụ phối hợp để xử lý một đơn hàng.
 
-| Phần | Việc cần hoàn thành |
-| --- | --- |
-| [5.1 · Tổng quan](5.1-overview/) | Xác định đường đi của yêu cầu và năm dịch vụ. |
-| [5.2 · Chuẩn bị](5.2-setup/) | Xác nhận tài khoản, công cụ và dự toán buổi học. |
-| [5.3 · S3 và VPC](5.3-network/) | Tách bốn state và kiểm tra route cho các subnet. |
-| [5.4 · EKS](5.4-eks/) | Kết nối đúng cụm và đếm chỗ cho Pod. |
-| [5.5 · Dữ liệu](5.5-data/) | Liên kết cơ sở dữ liệu, cache, bảng và hàng đợi. |
-| [5.6 · Ứng dụng](5.6-app/) | Đưa năm ứng dụng lên cụm và kiểm tra ALB. |
-| [5.7 · Kiểm thử](5.7-verify/) | Đối chiếu một đơn thử qua Orders và giỏ hàng. |
-| [5.8 · Dọn lab](5.8-cleanup/) | Giải phóng tài nguyên theo thứ tự phụ thuộc. |
+Trong workshop này, chúng ta sẽ triển khai [Retail Store Sample App](https://github.com/aws-containers/retail-store-sample-app) trên Amazon EKS và đặt thử một đơn để kiểm tra kết quả.
 
-**Trước khi bắt đầu**, đọc cả mục 5.8. Nếu chỉ muốn học từ kết quả có sẵn, xem mục 5.7 trước. Việc tạo EKS, NAT, ALB, EC2 và các kho dữ liệu phát sinh chi phí. Môi trường HTTP chỉ dùng dữ liệu giả.
+### Cửa hàng sau khi triển khai
 
-[Kiến trúc và chi phí trong Proposal](../2-proposal/) · [Ứng dụng mẫu của AWS](https://github.com/aws-containers/retail-store-sample-app)
+Mở [Retail Store](http://retail-store-http-ip-mode-1259408925.us-east-1.elb.amazonaws.com/) và chọn **Explore** để xem danh mục sản phẩm.
 
-![Retail Store · Aqua Ace GT](../../static/images/5-Workshop/retail-store/home.png)
+![Nút Explore trên trang chủ Retail Store](../../static/images/5-Workshop/retail-store/guide-store.png)
 
-*Trang chủ chụp trong lần kiểm tra ngày 20/12/2026. Dùng sản phẩm Aqua Ace GT để đối chiếu cùng một giao dịch ở phần 5.7.*
+Trong phần kiểm thử, chúng ta sẽ chọn chiếc xe Aqua Ace GT, thêm vào giỏ rồi dùng mã xác nhận để tra lại đơn hàng.
+
+> Cửa hàng dùng HTTP. Chúng ta chỉ dùng dữ liệu giả. Sau khi gỡ hạ tầng, có thể xem lại [ảnh và kết quả kiểm thử](5.7-Verify/_index.vi.md).
+
+### Nội dung thực hành
+
+1. [Tìm hiểu kiến trúc và luồng dữ liệu](5.1-Overview/_index.vi.md)
+2. [Chuẩn bị tài khoản AWS, công cụ và mã nguồn](5.2-Setup/_index.vi.md)
+3. [Lưu trạng thái Terraform trên S3 và tạo mạng VPC](5.3-Network/_index.vi.md)
+4. [Tạo cụm EKS và kết nối các máy chủ](5.4-EKS/_index.vi.md)
+5. [Chuẩn bị nơi lưu dữ liệu cho từng dịch vụ](5.5-Data/_index.vi.md)
+6. [Đưa ứng dụng lên EKS và mở cửa hàng qua ALB](5.6-App/_index.vi.md)
+7. [Đặt đơn thử, đọc nhật ký và theo dõi CloudWatch](5.7-Verify/_index.vi.md)
+8. [Dọn dẹp tài nguyên](5.8-Cleanup/_index.vi.md)
+
+Ở mỗi bước, chúng ta mở phần **Lệnh thực hành** và chạy lệnh trong thư mục được chỉ dẫn.

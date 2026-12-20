@@ -1,52 +1,79 @@
 ---
-title: "Stage 05 · Deploying to EKS"
+title: "Deploy Retail Store"
 date: 2026-12-20T00:00:00+07:00
 weight: 6
 chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-### Validate the manifests
+### Step 1. Identify the services to deploy
 
-Each Deployment requests one replica and uses an existing `1.3.0` image from Amazon ECR Public. No local application build is required.
+Open a terminal in `05_RetailStore_k8s_manifests_with_Data_Plane`. In the editor, open the `02_RetailStore_Microservices` subfolder. The first four folders contain the application services. The last folder holds UI, the storefront shoppers see.
 
-Inspect `03_ingress/01_ingress_http_ip_mode.yaml`. The recorded demo uses public HTTP with `0.0.0.0/0`. Restrict the inbound CIDR to approved lab clients before rebuilding. Use synthetic inputs only. Stop on a context mismatch.
+![Four internal services and the UI folder in stage 05](../../../static/images/5-Workshop/retail-store/guide-apps.png)
 
-```bash
-cd "$APP" || exit 1
-m=02_RetailStore_Microservices
-kubectl config current-context
-kubectl -n default apply --dry-run=server -R \
-  -f 01_secretproviderclass/ -f "$m/" -f 03_ingress/
-```
+In 03_ingress, open `01_ingress_http_ip_mode.yaml`. Check the internet-facing scheme, ip target type and HTTP 80 listener. Restrict `inbound-cidrs` to approved client IPs. The value `0.0.0.0/0` allows all IPv4 addresses.
 
-Server dry-run checks the requests without persisting objects. For a missing SecretProviderClass CRD, revisit c16. Replace stale endpoints before continuing.
+{{< lab-commands "dryrun" "Validate the manifests" >}}
 
-### Deploy in dependency order
+Confirm the target cluster is retail-dev-eksdemo1 and look for server dry run. Apply only the folders listed in this guide. The five extra Pods in `04_Verification_Pods` would exceed the capacity available during this lab.
 
-```bash
-kubectl -n default apply -f 01_secretproviderclass/
-kubectl -n default apply -f "$m/01_catalog/05_catalog_mysql_externalname_service.yaml"
-kubectl -n default apply -f "$m/01_catalog/" -f "$m/02_cart/" -f "$m/04_orders/" -f "$m/03_checkout/"
-kubectl -n default rollout status deploy/catalog deploy/carts deploy/orders deploy/checkout --timeout=240s
-kubectl -n default apply -f "$m/05_ui/"
-kubectl -n default rollout status deploy/ui --timeout=180s
-kubectl -n default get pods,svc
-kubectl -n default get secret catalog-db orders-db -o name
-```
+### Step 2. Start the internal services
 
-Review each command before proceeding. Check Events for unavailable Deployments. For FailedMount inspect the association, ServiceAccount, permissions and volume. Changes to environment variables sourced from ConfigMaps require replacement Pods. A full cluster may need spare capacity for rollout.
+First, we configure secret retrieval so Catalog and Orders can sign in to their databases. We then start both services along with Carts.
 
-### Expose the storefront
+{{< lab-commands "backendpods" "Create the SecretProviderClasses and start Catalog, Carts and Orders" >}}
 
-This step can provision a billable ALB.
+Wait for all three to report successfully rolled out. Check for the `catalog-db` and `orders-db` secrets and start Checkout so it can forward purchases to Orders.
 
-```bash
-kubectl -n default apply -f 03_ingress/
-kubectl -n default get ingress retail-store-http-ip-mode
-kubectl -n default describe ingress retail-store-http-ip-mode
-```
+{{< lab-commands "checkout" "Check secret names and start Checkout" >}}
 
-Wait for a real hostname in ADDRESS. Open EC2 → Load Balancers, find the named ALB and inspect Target Groups. Check the IP target type, port 8080 and Healthy status. The health path is `/actuator/health/readiness`. For a missing ALB check Events, controller logs and public subnet tags. Ignore example hostnames containing xxxx.
+### Step 3. Deploy the storefront
 
-[Kubectl apply](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/) · [ALB](https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html)
+Open 05_ui → 02_ui_configmap.yaml. The four internal addresses point to Catalog, Carts, Checkout and Orders. UI calls those addresses for the data shoppers see.
+
+{{< lab-commands "ui" "Start UI and inspect all five services" >}}
+
+In K9s, select the default namespace and enter `:deploy`. Compare READY with the recorded check below. Each 1/1 means the service has its requested replica ready.
+
+![Recorded verification output with a ready Pod for each of the five Deployments](../../../static/images/5-Workshop/retail-store/guide-ready.png)
+
+### Step 4. Make the store accessible in a browser
+
+UI is currently reachable inside the cluster. When we create an Ingress, the AWS Load Balancer Controller provisions an Application Load Balancer and registers the UI Pod IP. The ALB incurs charges.
+
+![The browser contacts port 80 on the ALB, which forwards traffic to the UI Pod IP on port 8080](../../../static/images/5-Workshop/retail-store/guide-ingress.svg)
+
+{{< lab-commands "ingress" "Create the Ingress and watch the ADDRESS column" >}}
+
+Open **EC2 → Load Balancers** and select retail-store-http-ip-mode. Under Details, check that the type is Application and the status is Active.
+
+![The Retail Store Application Load Balancer is Active](../../../static/images/5-Workshop/retail-store/guide-alb-status.png)
+
+How does a request reach the storefront? Open **Listeners and rules**. In the HTTP:80 row, follow the link under Forward to target group. In this deployment, the group name starts with `k8s-default-ui-`.
+
+![The HTTP listener on port 80 forwards requests to the UI target group](../../../static/images/5-Workshop/retail-store/guide-alb-listener.png)
+
+On the target group page, open **Targets** and scroll to Registered targets. We can see one UI Pod IP address, port 8080 and a Healthy status.
+
+![The registered UI target passes health checks on port 8080](../../../static/images/5-Workshop/retail-store/guide-alb-ui-target.png)
+
+The browser contacts the ALB on port 80. The ALB forwards the request to port 8080 on the Pod. Pod IPs can change after a redeployment, so check the port and health status in the current deployment.
+
+Once the Ingress ADDRESS appears, get the URL for this deployment and open it in a browser.
+
+{{< lab-commands "url" "Retrieve the store URL and check for HTTP 200" >}}
+
+### Step 5. Check the UI connections
+
+Scroll to the bottom of the home page. Under Tools, select **Topology**.
+
+![The Topology link in the footer](../../../static/images/5-Workshop/retail-store/guide-tools.png)
+
+Under Application Services, look for four HEALTHY labels.
+
+![Catalog and Carts are HEALTHY](../../../static/images/5-Workshop/retail-store/guide-catalog-cart.png) ![Checkout and Orders are HEALTHY](../../../static/images/5-Workshop/retail-store/guide-checkout-orders.png)
+
+If the address is missing, inspect Ingress **Events** and controller logs. If the target is not Healthy, check port 8080 and `/actuator/health/readiness`.
+
+With all four services ready, we can [place a test order](../5.7-Verify/_index.md).

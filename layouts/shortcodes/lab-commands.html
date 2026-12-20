@@ -1,0 +1,7 @@
+{{- $name := .Get 0 -}}
+{{- $commands := index (readFile "assets/5-Workshop/commands.yaml" | transform.Unmarshal) $name -}}
+{{- if not $commands -}}{{ errorf "Missing workshop step %q" $name }}{{- end -}}
+<details class="lab-commands">
+<summary>{{ if eq .Page.Lang "vi" }}Lệnh thực hành{{ else }}Lab commands{{ end }} · {{ .Get 1 }}</summary>
+{{ range $commands }}{{ highlight .code .lang "" }}{{ end }}
+</details>

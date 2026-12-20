@@ -12,9 +12,9 @@ pre: " <b> 2. </b> "
 
 An online store regularly updates its storefront and product catalog. Developers need to release a change to one service while keeping the others on their current versions. When rebuilding the environment, operators also need to ensure that each service has the correct database connection and access permissions.
 
-We propose **deploying a microservices application on Amazon Elastic Kubernetes Service (Amazon EKS)**. The [AWS Retail Store Sample App](https://github.com/aws-containers/retail-store-sample-app) has five services. UI renders the storefront, Catalog supplies product details, Carts manages shopping carts, Checkout coordinates the purchase and Orders records each order.
+We propose deploying a microservices application on Amazon Elastic Kubernetes Service (Amazon EKS). The [AWS Retail Store Sample App](https://github.com/aws-containers/retail-store-sample-app) has five services. UI renders the storefront, Catalog supplies product details, Carts manages shopping carts, Checkout coordinates the purchase and Orders records each order.
 
-**Terraform manages AWS infrastructure. Kubernetes manages each service on EKS.** The team can review infrastructure changes, deploy services individually and check connectivity after each update.
+Terraform manages AWS infrastructure. Kubernetes manages each service on EKS. The team can review infrastructure changes, deploy services individually and check connectivity after each update.
 
 ### 2. Problem, objectives and scope
 
@@ -32,9 +32,9 @@ A storefront redesign involves updating only the UI. Recreating the MySQL databa
 
 #### Project scope
 
-- **AWS infrastructure.** Use Terraform to provision a VPC, an Amazon EKS cluster and data services in `us-east-1`.
-- **Application deployment.** Deploy the five Retail Store services on EKS using Kubernetes manifests and version `1.3.0` container images from Amazon ECR Public.
-- **Testing.** Verify access through the Application Load Balancer, check connectivity between services and test the purchase flow from product selection to order confirmation.
+- AWS infrastructure. Use Terraform to provision a VPC, an Amazon EKS cluster and data services in `us-east-1`.
+- Application deployment. Deploy the five Retail Store services on EKS using Kubernetes manifests and version `1.3.0` container images from Amazon ECR Public.
+- Testing. Verify access through the Application Load Balancer, check connectivity between services and test the purchase flow from product selection to order confirmation.
 
 ### 3. Solution architecture
 
@@ -42,7 +42,7 @@ When a shopper opens the store, the Application Load Balancer (ALB) in the publi
 
 [![Retail Store in a VPC spanning three Availability Zones. The ALB routes requests to the UI on EKS. Carts reaches DynamoDB through a gateway endpoint, Catalog uses MySQL, and Checkout uses Redis and calls Orders. Orders writes to PostgreSQL and sends events to SQS.](../../static/images/2-Proposal/retail-store-overview.svg)](../../static/images/2-Proposal/retail-store-overview.svg "Open the full-size architecture diagram")
 
-*When the shopper places an order, Checkout calls Orders. Orders writes the order to PostgreSQL and publishes an event to Amazon SQS along the dashed red arrow.*
+When the shopper places an order, Checkout calls Orders. Orders writes the order to PostgreSQL and publishes an event to Amazon SQS along the dashed red arrow.
 
 #### 3.1. Application architecture
 
@@ -58,35 +58,35 @@ Each microservice has a Deployment that manages its Pods and a Service that prov
 | Checkout | Node.js, NestJS, ElastiCache for Redis OSS | Keeps session data as the shopper moves between delivery and confirmation screens. |
 | Orders | Java, Spring Boot, RDS for PostgreSQL, Amazon SQS | Saves orders in `ordersdb`, supports order lookup and publishes events for further processing. |
 
-**Updating Catalog.** The team would change the image version in the Catalog Deployment and monitor the new Pod. The UI would continue to call `http://catalog`. Once the Pod is ready, the team would check that Catalog can retrieve the product list from MySQL.
+Updating Catalog. The team would change the image version in the Catalog Deployment and monitor the new Pod. The UI would continue to call `http://catalog`. Once the Pod is ready, the team would check that Catalog can retrieve the product list from MySQL.
 
 #### 3.2. AWS infrastructure and request flow
 
 The VPC spans three Availability Zones in Northern Virginia. The pilot uses one On-Demand EC2 instance and three Spot instances. Both RDS instances run in Single-AZ mode.
 
-1. **Open the store.** The browser sends HTTP requests to a public Application Load Balancer (ALB) on port 80. The AWS Load Balancer Controller reads the Ingress and configures the ALB to forward traffic directly to the UI Pod IP on port 8080.
-2. **Choose a product.** The UI retrieves product details from Catalog. When the shopper adds an item, Carts writes to DynamoDB through a VPC gateway endpoint.
-3. **Confirm the details.** Checkout keeps the session in Redis as the shopper moves through delivery and simulated payment.
-4. **Place the order.** Checkout calls Orders. Orders writes the purchase to PostgreSQL and publishes an event to Amazon SQS. The UI displays an order ID for the shopper to keep.
-5. **Look up the order.** An operator checks the ID against the Orders API, then reviews the cart and the queue.
+1. Open the store. The browser sends HTTP requests to a public Application Load Balancer (ALB) on port 80. The AWS Load Balancer Controller reads the Ingress and configures the ALB to forward traffic directly to the UI Pod IP on port 8080.
+2. Choose a product. The UI retrieves product details from Catalog. When the shopper adds an item, Carts writes to DynamoDB through a VPC gateway endpoint.
+3. Confirm the details. Checkout keeps the session in Redis as the shopper moves through delivery and simulated payment.
+4. Place the order. Checkout calls Orders. Orders writes the purchase to PostgreSQL and publishes an event to Amazon SQS. The UI displays an order ID for the shopper to keep.
+5. Look up the order. An operator checks the ID against the Orders API, then reviews the cart and the queue.
 
-**Network design.** The nodes share a NAT gateway in `us-east-1a` for public APIs such as SQS and Secrets Manager. Separate gateway endpoints route same-region DynamoDB and S3 traffic directly from the VPC. A NAT outage could interrupt event publication or requests for new credentials.
+Network design. The nodes share a NAT gateway in `us-east-1a` for public APIs such as SQS and Secrets Manager. Separate gateway endpoints route same-region DynamoDB and S3 traffic directly from the VPC. A NAT outage could interrupt event publication or requests for new credentials.
 
 #### 3.3. Application permissions and data protection
 
-- **Application permissions.** EKS Pod Identity associates each relevant service account with an IAM role. Carts can work with the cart table. Catalog and Orders can read database credentials. Orders can also send messages to SQS.
-- **Credentials.** Terraform uses `password_wo` when creating the RDS instances. At Pod startup, the AWS Secrets and Configuration Provider (ASCP) and the Secrets Store CSI Driver read one shared pilot secret and sync two Kubernetes Secrets, `catalog-db` and `orders-db`.
-- **Network access.** Destination security groups allow connections from the EKS security group to MySQL on port 3306, PostgreSQL on 5432 and Redis on 6379.
+- Application permissions. EKS Pod Identity associates each relevant service account with an IAM role. Carts can work with the cart table. Catalog and Orders can read database credentials. Orders can also send messages to SQS.
+- Credentials. Terraform uses `password_wo` when creating the RDS instances. At Pod startup, the AWS Secrets and Configuration Provider (ASCP) and the Secrets Store CSI Driver read one shared pilot secret and sync two Kubernetes Secrets, `catalog-db` and `orders-db`.
+- Network access. Destination security groups allow connections from the EKS security group to MySQL on port 3306, PostgreSQL on 5432 and Redis on 6379.
 
 ### 4. Implementation plan
 
-**Infrastructure.** Four Terraform configurations provision the state backend, VPC, EKS cluster and data services. Each has its own state file in Amazon S3. The team reviews `terraform plan` before applying changes.
+Infrastructure. Four Terraform configurations provision the state backend, VPC, EKS cluster and data services. Each has its own state file in Amazon S3. The team reviews `terraform plan` before applying changes.
 
-**EKS cluster.** Two EC2 node groups run in private subnets. The AWS Load Balancer Controller manages the ALB based on the Ingress. The Pod Identity Agent and Secrets Store CSI Driver help workloads obtain AWS permissions and database credentials.
+EKS cluster. Two EC2 node groups run in private subnets. The AWS Load Balancer Controller manages the ALB based on the Ingress. The Pod Identity Agent and Secrets Store CSI Driver help workloads obtain AWS permissions and database credentials.
 
-**Application deployment.** The team compares database endpoints with Terraform outputs, updates ConfigMaps and applies Kubernetes manifests with `kubectl`. Each service has its own manifests so the team can update it independently.
+Application deployment. The team compares database endpoints with Terraform outputs, updates ConfigMaps and applies Kubernetes manifests with `kubectl`. Each service has its own manifests so the team can update it independently.
 
-**Verification and handover.** The team checks Deployment status, ALB target health and data service connections. The handover guide explains how to repeat these steps, run a test transaction and remove resources.
+Verification and handover. The team checks Deployment status, ALB target health and data service connections. The handover guide explains how to repeat these steps, run a test transaction and remove resources.
 
 ### 5. Timeline and milestones
 
@@ -113,9 +113,9 @@ We recommend running the environment only during scheduled trials. The estimate 
 | NAT gateway | One gateway processing 1 GB and 20 GB respectively | 0.23 | 33.75 |
 | Public IPv4 | Three ALB addresses and one NAT address assumed | 0.08 | 14.60 |
 | S3, DynamoDB, SQS, Secrets Manager | One secret, 0.1 GB each in S3 and DynamoDB, plus request charges | < 0.01 | 0.53 |
-| **Estimated total** | **Rounded after summing** | **1.27** | **223.48** |
+| Estimated total | Rounded after summing | 1.27 | 223.48 |
 
-**Cost drivers.** EKS and the NAT gateway account for about 48% of the 730-hour estimate. Both charges continue if the team only scales down EC2. After preserving evidence and deciding which data to retain, operators will remove resources in dependency order.
+Cost drivers. EKS and the NAT gateway account for about 48% of the 730-hour estimate. Both charges continue if the team only scales down EC2. After preserving evidence and deciding which data to retain, operators will remove resources in dependency order.
 
 The assumed [Spot rate](https://aws.amazon.com/ec2/spot/pricing/) is USD 0.010 per instance-hour. An increase of USD 0.005 per instance-hour would add USD 10.95 for three instances over 730 hours. The estimate excludes taxes, discounts, free allowances, surplus CPU credits, cross-AZ transfers, outbound internet traffic and retained snapshots.
 
@@ -130,7 +130,7 @@ The assumed [Spot rate](https://aws.amazon.com/ec2/spot/pricing/) is USD 0.010 p
 
 ### 8. Deployment results and next steps
 
-On **20 December 2026**, the team deployed five microservices on Amazon EKS using one On-Demand EC2 instance and three Spot instances. A test order helped verify how the services worked together.
+On 20 December 2026, the team deployed five microservices on Amazon EKS using one On-Demand EC2 instance and three Spot instances. A test order helped verify how the services worked together.
 
 | Check | Observed result |
 | --- | --- |
@@ -139,4 +139,4 @@ On **20 December 2026**, the team deployed five microservices on Amazon EKS usin
 | Data integration | The team accessed the UI through `kubectl port-forward` and added one item. DynamoDB and the Redis checkout session both recorded a quantity of one. The Orders API returned exactly one order matching the confirmation ID. |
 | Event publication | The approximate number of available SQS messages increased from zero to one. The team did not inspect the message body. |
 
-**The next tests will focus on repeatable deployments and independent updates.** The team will rebuild the environment from code, reserve capacity for new Pods, update the UI and repeat the purchase through the ALB. During the update, the team will monitor HTTP errors and verify that the other four services retain their current versions.
+The next tests will focus on repeatable deployments and independent updates. The team will rebuild the environment from code, reserve capacity for new Pods, update the UI and repeat the purchase through the ALB. During the update, the team will monitor HTTP errors and verify that the other four services retain their current versions.

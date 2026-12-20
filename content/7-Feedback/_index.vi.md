@@ -6,30 +6,34 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-## Một câu hỏi em muốn giữ lại sau kỳ thực tập
+### Đánh giá chung
 
-**Vì sao Security Group của MySQL lại tham chiếu Security Group của EKS?**
+#### 1. Môi trường thực tập
 
-Khi làm bài 04, em từng muốn điền thẳng tên EC2 hoặc VPC vào quy tắc cho MySQL. Hai dòng `security_group_id` và `referenced_security_group_id` trông gần giống nhau. Chỉ đến khi mở phần Inbound rules và xác định bên nào nhận kết nối, em mới có cách đọc dễ nhớ. Em đang sửa quy tắc của MySQL. Nguồn được phép là các giao diện mạng mang nhóm bảo mật đã chỉ định, ở cổng TCP 3306.
+Điều em thích ở chương trình First Cloud AI Journey (FCAJ) là sự gần gũi giữa các anh chị khóa trước và các bạn cùng khóa. Khi mới làm quen với AWS, em thường băn khoăn nên chọn dịch vụ nào và chi phí thực hành sẽ là bao nhiêu. Nhờ các anh chị và các bạn chia sẻ kinh nghiệm, em biết mình cần kiểm tra những gì trước khi bắt đầu thực hành.
 
-Từ đó, mỗi khi ứng dụng không kết nối được, em tách vấn đề thành ba câu hỏi. Có đường mạng tới đích chưa? Nguồn nào được phép kết nối? Ứng dụng lấy thông tin đăng nhập ở đâu? Với một sinh viên An toàn thông tin, việc nhìn thấy cả ba câu hỏi trong cùng một lần triển khai rất hữu ích.
+#### 2. Sự hỗ trợ của mentor và ban tổ chức
 
-### Cách học phù hợp với em
+Em rất quý cách các anh chị mentor dành thời gian lắng nghe và gợi ý để em tự tìm ra câu trả lời. Có khi chỉ cần biết nên đọc phần nào trong tài liệu AWS là em đã có thể tự kiểm tra lại cách làm của mình. Em cũng cảm ơn ban tổ chức đã tạo cơ hội để chúng em gặp gỡ và học hỏi từ những anh chị đang làm việc trong ngành.
 
-Em thích tự sửa một đoạn Terraform, xem `plan`, rồi mở AWS Console hoặc K9s để tìm đúng thay đổi đó. Có lần em chưa tạo route table mà Console đã hiện một bảng. Lần khác, cả ba node đều Ready nhưng cụm chỉ còn hai chỗ cho Pod. Những lúc kết quả khác với dự đoán là lúc em có câu hỏi cụ thể để tìm hiểu tiếp.
+#### 3. Sự phù hợp với chuyên ngành và định hướng nghề nghiệp
 
-Điều em hài lòng nhất về phần thực hành là cuối cùng có thể tự mở cửa hàng, chọn sản phẩm và kiểm tra được mã đơn phía sau giao diện. Em cũng nhìn rõ phần còn thiếu trong kế hoạch ban đầu. Đến mốc này, dự án đã đi từ hạ tầng đến ứng dụng chạy trên EKS. Việc tự build image, kiểm thử và phát hành qua pipeline vẫn là phần em muốn học tiếp.
+Là sinh viên ngành An toàn thông tin, em từng học về mạng máy tính và phân quyền truy cập ở trường. Khi cùng nhóm đưa ứng dụng lên AWS, em hiểu rõ hơn vì sao cần cân nhắc ai được truy cập và mỗi người cần những quyền gì. Càng tìm hiểu về cách triển khai và vận hành ứng dụng, em càng thấy công việc này phù hợp với định hướng trở thành kỹ sư DevOps của mình.
 
-### Ba góp ý cho chương trình
+#### 4. Cơ hội học hỏi và phát triển kỹ năng
 
-1. **Để người học dự đoán trước khi bấm Apply.** Ví dụ, sau khi thêm ba subnet, mỗi bạn vẽ nhanh route table mà mình nghĩ sẽ thấy. Mentor có thể dùng ngay chỗ khác biệt với Console để giải thích.
-2. **Có một buổi dành cho việc dựng lại môi trường.** Một nhóm ghi các đầu ra EKS và RDS, nhóm khác dùng tài liệu để kết nối lại. Khi kubeconfig hoặc ConfigMap còn địa chỉ cũ, hai bên sẽ biết tài liệu bàn giao thiếu gì. Nếu ngân sách hạn chế, có thể dùng log đã che thông tin.
-3. **Đưa phần dọn tài nguyên vào buổi đầu.** Một bảng nhỏ ghi dịch vụ nào tiếp tục tính phí, ai kiểm tra, cần giữ dữ liệu gì và kiểm tra ở đâu sẽ giúp sinh viên chủ động hơn. Em muốn có hướng dẫn về ngân sách thực hành và cách liên hệ hỗ trợ khi gặp giới hạn quyền ngay từ lúc nhận tài khoản.
+Qua các buổi gặp mặt của FCAJ, em được nghe các diễn giả chia sẻ cách họ ứng dụng AI vào công việc. Tại AWS Student Community Day Vietnam, em còn có dịp làm quen với các bạn đến từ nhiều trường khác nhau. Qua những cuộc trò chuyện đó, em học thêm cách trình bày ý tưởng của mình và lắng nghe góc nhìn của người khác.
 
-Nếu chỉ chọn một cải tiến, em ưu tiên buổi dựng lại môi trường. Mất kết nối K9s sau khi tạo lại cụm cùng tên là tình huống em nhớ nhất. Để hỗ trợ từ xa, em thấy một mẫu báo lỗi gồm mục tiêu, lệnh đã chạy, kết quả mong đợi và vài dòng lỗi đã ẩn thông tin sẽ giúp mentor và người học trao đổi dễ hơn.
+#### 5. Tinh thần đồng đội
 
-### Em sẽ giới thiệu chương trình cho ai?
+Em thích cách các bạn trong nhóm sẵn sàng ngồi lại cùng nhau khi có người gặp khó khăn. Nhiều khi, chỉ riêng việc giải thích cho một bạn khác hiểu mình đang làm gì cũng giúp em nhận ra chỗ mình còn vướng.
 
-Em sẽ giới thiệu phần thực hành cho những bạn muốn biết một yêu cầu từ trình duyệt đi qua mạng, ứng dụng và dữ liệu ra sao. Lời khuyên của em là bắt đầu với một luồng mua hàng nhỏ, dành thời gian kiểm tra sau mỗi bước và đặt giới hạn chi phí trước khi tạo tài nguyên. Nếu có cơ hội tiếp tục, em muốn dùng chính cửa hàng này để tập triển khai một bản mới và quay lại bản cũ khi kiểm thử thất bại.
+### Cảm nhận và góp ý
 
-[Quay lại Workshop](../5-workshop/) · [Xem phần tự đánh giá](../6-self-evaluation/)
+Em rất hài lòng với kỳ thực tập tại FCAJ. Điều em trân trọng nhất là mọi người sẵn lòng chia sẻ cả những lần làm chưa đúng. Nhờ vậy, em học được từ kinh nghiệm của các anh chị và mạnh dạn thử sức với những việc còn mới với mình.
+
+Em mong ban tổ chức có thể dành một số khung giờ cố định để các thành viên cùng nhóm đăng ký lên văn phòng. Nếu được gặp nhau trực tiếp từ những tuần đầu, các bạn sẽ dễ làm quen, phân chia công việc và thống nhất cách làm hơn.
+
+Em sẽ giới thiệu FCAJ cho những bạn muốn tìm hiểu về điện toán đám mây hoặc theo đuổi DevOps. Theo em, điều đáng quý với người mới bắt đầu là có một dự án để tự tay thực hiện và có người để cùng trao đổi khi gặp khó khăn.
+
+[Quay lại Workshop](../5-Workshop/_index.vi.md) · [Xem phần tự đánh giá](../6-Self-evaluation/_index.vi.md)

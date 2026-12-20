@@ -7,12 +7,6 @@ chapter: false
 
 # Báo cáo thực tập
 
-## Triển khai ứng dụng theo kiến trúc microservices trên Amazon EKS
-
-Dự án sử dụng ứng dụng mẫu Retail Store của AWS để minh họa cách triển khai năm dịch vụ trên Amazon EKS. Terraform quản lý hạ tầng AWS. Kubernetes quản lý phiên bản và cấu hình của từng dịch vụ. Báo cáo trình bày cách các dịch vụ kết nối với nhau, truy cập dữ liệu và xử lý một đơn hàng thử.
-
-[Kiến trúc và chi phí](2-proposal/) · [Làm theo Workshop](5-workshop/) · [Đọc kết quả kiểm thử](5-workshop/5.7-verify/)
-
 ### Thông tin sinh viên
 
 <div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start;margin:1.2rem 0 1.6rem">
@@ -36,12 +30,10 @@ Dự án sử dụng ứng dụng mẫu Retail Store của AWS để minh họa 
 
 ### Nội dung báo cáo
 
-1. [Nhật ký công việc](1-worklog/) ghi lại 12 tuần từ 01/10 đến 19/12.
-2. [Đề xuất dự án](2-proposal/) trình bày bài toán, thiết kế, chi phí và rủi ro.
-3. [Blog kỹ thuật](3-blogsposted/) phân tích cách chuyển dữ liệu từ ElastiCache for Redis sang DynamoDB qua AWS Lambda.
-4. [Sự kiện đã tham gia](4-eventparticipated/).
-5. [Workshop](5-workshop/) gồm tám phần, từ chuẩn bị đến dọn tài nguyên.
-6. [Tự đánh giá](6-self-evaluation/) dựa trên các tình huống thực hành.
-7. [Chia sẻ và góp ý](7-feedback/) về cách học và những điều muốn cải thiện.
-
-**Phạm vi đến ngày 20/12/2026.** Terraform quản lý hạ tầng bài 01–04. Bài 05 triển khai năm dịch vụ bằng Kubernetes từ image `1.3.0` có sẵn trên Amazon ECR Public. Tự xây dựng image và tự động hóa phát hành là hướng phát triển tiếp theo.
+1. [Nhật ký công việc](1-Worklog/_index.vi.md)
+2. [Đề xuất dự án](2-Proposal/_index.vi.md)
+3. [Blog kỹ thuật](3-BlogsPosted/_index.vi.md)
+4. [Sự kiện đã tham gia](4-EventParticipated/_index.vi.md)
+5. [Workshop](5-Workshop/_index.vi.md)
+6. [Tự đánh giá](6-Self-evaluation/_index.vi.md)
+7. [Chia sẻ và góp ý](7-Feedback/_index.vi.md)

@@ -6,30 +6,34 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-## A question I want to remember
+### Overall experience
 
-**Why does the MySQL security group refer to the EKS security group?**
+#### 1. The internship environment
 
-During stage 04, I wanted to put the EC2 instance or VPC name directly into the MySQL rule. The fields `security_group_id` and `referenced_security_group_id` looked almost identical. Opening Inbound rules and identifying the receiving side made them easier to read. I was editing the rule on MySQL. The allowed sources were network interfaces associated with the specified security group, with access to TCP port 3306.
+What I enjoyed about First Cloud AI Journey (FCAJ) was how easy it was to talk to both former participants and others in my cohort. When I first started learning AWS, I often wondered which services to choose and how much a lab would cost. Hearing about other people’s experiences helped me work out what to check before getting started.
 
-Since then I have used three questions when a connection fails. Is there a route to the destination? Which sources are allowed to connect? Where does the application obtain its credentials? Seeing all three questions in a single deployment connected the lab to my information security studies.
+#### 2. Support from mentors and organizers
 
-### How I learn best
+I appreciated how the mentors took the time to listen and gave me hints that helped me find answers on my own. Sometimes all I needed was a pointer to the right section of the AWS documentation to check my work. I am also grateful to the organizers for giving us opportunities to meet and learn from people working in the field.
 
-I like editing one piece of Terraform, reading the plan and looking for that change in the AWS console or K9s. Once, the console displayed a route table before I had created one. Another time all three nodes were Ready while the cluster had only two Pod slots left. Each unexpected result gave me a specific question to investigate.
+#### 3. How the internship fits my studies and career plans
 
-The most satisfying part of the lab was opening the store, choosing a product and verifying the order ID behind the interface. It also clarified what remains in my original plan. The project now covers infrastructure through deployment on EKS. Building an image, testing it and releasing it through a pipeline are skills I want to develop next.
+As an Information Security student, I had studied networking and access control at university. Deploying an application on AWS with my team helped me understand why we need to think carefully about who needs access and which permissions each person needs. I also discovered how much I enjoy deploying and operating applications. That experience made me more confident about pursuing a career in DevOps.
 
-### Three suggestions for the programme
+#### 4. Opportunities to learn and develop new skills
 
-1. **Ask participants to predict the result before applying a change.** After defining three subnets, each participant could sketch the routing table they expect. A mentor could use differences from the console to explain the behavior.
-2. **Dedicate a session to rebuilding an environment.** One group could record EKS and RDS outputs while another reconnects using those notes. A stale kubeconfig or ConfigMap would reveal missing handoff details. Redacted logs could support this exercise on a limited budget.
-3. **Cover cleanup during the first session.** A short table listing ongoing charges, ownership, data to retain and where to verify removal would help students plan ahead. Guidance on lab budgets and the support contact for account restrictions would be useful when receiving an account.
+At FCAJ meetups, I heard speakers describe how they use AI in their work. At AWS Student Community Day Vietnam, I also met students from other universities. Those conversations gave me practice explaining my ideas and listening to other perspectives.
 
-If I could choose one change, I would prioritize the rebuild exercise. Losing the K9s connection after recreating a cluster under the same name was particularly memorable. For remote support, a short report covering the goal, command, expected result and redacted error would make discussions with mentors easier.
+#### 5. Teamwork
 
-### Who would benefit?
+I liked how my teammates would take the time to work through a problem together when someone got stuck. Sometimes just explaining to a teammate what I was doing helped me see where I was getting stuck myself.
 
-I would recommend the practical exercises to students interested in tracing a request from the browser through networking, application logic and data storage. I would start with one small purchase flow, leave time for verification and set a spending limit before provisioning resources. Given the opportunity to continue, I would use the same store to practice releasing a new version and rolling it back after a failed test.
+### Reflections and suggestions
 
-[Return to the workshop](../5-workshop/) · [Read the self-evaluation](../6-self-evaluation/)
+I am very happy with my internship at FCAJ. What I valued most was how openly people talked about their mistakes. Learning from their experiences gave me the confidence to try things that were new to me.
+
+I would suggest reserving a few regular time slots when teammates can sign up to work at the office together. Meeting in person during the first few weeks would help everyone get to know one another, divide up tasks and agree on how to work together.
+
+I would recommend FCAJ to friends interested in cloud computing or a career in DevOps. For someone starting out, it makes a real difference to have a project to work on and people to talk things through with when difficulties come up.
+
+[Return to the workshop](../5-Workshop/_index.md) · [Read the self-evaluation](../6-Self-evaluation/_index.md)

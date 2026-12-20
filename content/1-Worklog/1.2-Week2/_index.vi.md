@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-**Xác định tài khoản, vùng và quyền truy cập AWS** · 06/10/2026 – 11/10/2026
+Xác định tài khoản, vùng và quyền truy cập AWS · 06/10/2026 – 11/10/2026
 
 ### Mục tiêu tuần 2
 
@@ -17,10 +17,10 @@ pre: " <b> 1.2. </b> "
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | :--: | :-- | :--: | :--: | :-- |
-| 3 | **Tài khoản đang sử dụng**<br>Đọc kết quả `aws sts get-caller-identity`. Đối chiếu trường `Account` và `Arn` với phiên đăng nhập trên Console. | 06/10/2026 | 06/10/2026 | [get-caller-identity](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html) |
-| 4 | **Vùng làm việc**<br>Xem nguồn cấu hình bằng `aws configure list`. So sánh vùng mặc định với vùng được chỉ định qua `--region` khi liệt kê EC2. | 07/10/2026 | 07/10/2026 | [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html) |
-| 5 | **IAM Role và chính sách**<br>Đọc một trust policy để tìm bên có thể nhận role. Đối chiếu với `Action` và `Resource` trong chính sách quyền gắn vào role. | 08/10/2026 | 08/10/2026 | [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)<br>[IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) |
-| 6 | **Giới hạn của tài khoản thành viên**<br>Tìm hiểu cách AWS Organizations áp dụng SCP. Xét trường hợp một thao tác được IAM cho phép nhưng bị từ chối tại một vùng. | 09/10/2026 | 09/10/2026 | [Service control policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) |
+| 3 | Tài khoản đang sử dụng<br>Đọc kết quả `aws sts get-caller-identity`. Đối chiếu trường `Account` và `Arn` với phiên đăng nhập trên Console. | 06/10/2026 | 06/10/2026 | [get-caller-identity](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html) |
+| 4 | Vùng làm việc<br>Xem nguồn cấu hình bằng `aws configure list`. So sánh vùng mặc định với vùng được chỉ định qua `--region` khi liệt kê EC2. | 07/10/2026 | 07/10/2026 | [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html) |
+| 5 | IAM Role và chính sách<br>Đọc một trust policy để tìm bên có thể nhận role. Đối chiếu với `Action` và `Resource` trong chính sách quyền gắn vào role. | 08/10/2026 | 08/10/2026 | [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)<br>[IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) |
+| 6 | Giới hạn của tài khoản thành viên<br>Tìm hiểu cách AWS Organizations áp dụng SCP. Xét trường hợp một thao tác được IAM cho phép nhưng bị từ chối tại một vùng. | 09/10/2026 | 09/10/2026 | [Service control policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) |
 
 ### Kết quả đạt được tuần 2
 

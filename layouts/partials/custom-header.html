@@ -1,0 +1,50 @@
+{{- if eq (lower .Section) "5-workshop" }}
+<style>
+  /* Let long manifest paths wrap without changing copyable command blocks. */
+  #body-inner :is(p, li, td, th) {
+    overflow-wrap: anywhere;
+  }
+  #body-inner :is(p, li, td, th) > code {
+    white-space: normal;
+  }
+  @media (max-width: 760px) {
+    #body-inner table {
+      display: block;
+      overflow-x: auto;
+    }
+    #body-inner :is(td, th) {
+      min-width: 7rem;
+      padding: 0.5rem;
+    }
+    #body-inner h1 {
+      font-size: 2rem;
+      overflow-wrap: anywhere;
+    }
+  }
+#body-inner h3 {font-size:1.46rem;font-weight:600;line-height:1.36;margin:1.8rem 0 .65rem}
+#body-inner p {margin:.75rem 0;line-height:1.65}
+#body-inner img[src*="/retail-store/guide-"] {display:block;max-width:100%;height:auto;margin:1rem auto 1.45rem;border:1px solid #d9e1e7;border-radius:5px;box-shadow:0 2px 5px #132f4510}
+#body-inner details {margin:.7rem 0 1.05rem;border:1px solid #cbd8e5;border-radius:5px;background:#f6f9fc;color:#183c56;padding:0 1rem;overflow-wrap:anywhere}
+#body-inner summary {cursor:pointer;padding:.68rem 0;line-height:1.5;font-size:1rem;font-weight:600;color:#114f7a;display:list-item}
+#body-inner summary:hover {text-decoration:underline}
+#body-inner summary:focus-visible {outline:2px solid #1b6795;outline-offset:2px}
+#body-inner details .highlight {margin:.6rem 0 1rem;max-width:100%;overflow:auto}
+#body-inner details pre {margin:.6rem 0;overflow-x:auto;max-width:100%}
+#body-inner details pre code {white-space:pre;overflow-wrap:normal}
+#body-inner :is(p,li,td,th) {overflow-wrap:anywhere}
+@media (max-width: 760px) {
+  #body-inner h3 {font-size:1.27rem}
+  #body-inner details {padding:0 .65rem}
+  #body-inner summary {font-size:.95rem}
+}
+
+#body-inner p:has(img[src*="guide-catalog-cart"]) {display:flex;justify-content:center;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+#body-inner p:has(img[src*="guide-catalog-cart"]) img {margin:.45rem 0;max-width:46%}
+#body-inner p:has(img[src*="guide-catalog-cart"]) a {max-width:46%}
+#body-inner p:has(img[src*="guide-catalog-cart"]) a img {max-width:100%}
+#body-inner :is(h2,h3) {letter-spacing:normal;color:#284866}
+#body-inner blockquote {font-size:1rem;border-left:4px solid #d98218;background:#fffbf1;color:#533f24;padding:.45rem 1rem;margin:1rem 0}
+#body-inner blockquote p {color:inherit;margin:.35rem 0}
+#body-inner :is(ol,ul) > li {margin:.35rem 0}
+</style>
+{{- end }}
