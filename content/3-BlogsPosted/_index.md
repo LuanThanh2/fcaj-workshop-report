@@ -1,5 +1,6 @@
 ---
-title: "Technical blog"
+title: "Blogs Posted"
+disableBreadcrumb: true
 date: 2026-12-20T00:00:00+07:00
 weight: 3
 chapter: false

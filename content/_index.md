@@ -37,7 +37,7 @@ chapter: false
 
 1. [Worklog](1-Worklog/_index.md)
 2. [Proposal](2-Proposal/_index.md)
-3. [Technical blog](3-BlogsPosted/_index.md)
+3. [Blogs Posted](3-BlogsPosted/_index.md)
 4. [Events attended](4-EventParticipated/_index.md)
 5. [Workshop](5-Workshop/_index.md)
 6. [Self-evaluation](6-Self-evaluation/_index.md)

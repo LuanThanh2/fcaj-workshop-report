@@ -37,7 +37,7 @@ chapter: false
 
 1. [Nhật ký công việc](1-Worklog/_index.vi.md)
 2. [Đề xuất dự án](2-Proposal/_index.vi.md)
-3. [Blog kỹ thuật](3-BlogsPosted/_index.vi.md)
+3. [Các bài blog đã đăng](3-BlogsPosted/_index.vi.md)
 4. [Sự kiện đã tham gia](4-EventParticipated/_index.vi.md)
 5. [Workshop](5-Workshop/_index.vi.md)
 6. [Tự đánh giá](6-Self-evaluation/_index.vi.md)
