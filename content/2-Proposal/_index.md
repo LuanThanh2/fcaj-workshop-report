@@ -140,3 +140,10 @@ On 20 December 2026, the team deployed five microservices on Amazon EKS using on
 | Event publication | The approximate number of available SQS messages increased from zero to one. The team did not inspect the message body. |
 
 The next tests will focus on repeatable deployments and independent updates. The team will rebuild the environment from code, reserve capacity for new Pods, update the UI and repeat the purchase through the ALB. During the update, the team will monitor HTTP errors and verify that the other four services retain their current versions.
+
+#### Project team
+
+| Full name | Email |
+| --- | --- |
+| Võ Đàm Thành Luân | <thanhluanvodam7@gmail.com> |
+| Cao Cự Giang | <tigiang2004@gmail.com> |

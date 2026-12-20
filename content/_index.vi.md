@@ -9,23 +9,28 @@ chapter: false
 
 ### Thông tin sinh viên
 
-<div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start;margin:1.2rem 0 1.6rem">
-<div style="width:168px;max-width:100%;border-radius:6px;overflow:hidden">
+&emsp; **Họ và tên:** Võ Đàm Thành Luân
+
+&emsp; **Số điện thoại:** 0866473785
+
+&emsp; **Email:** thanhluanvodam7@gmail.com
+
+&emsp; **Trường:** Đại học Công nghệ Kỹ thuật TP.HCM
+
+&emsp; **Ngành:** An toàn thông tin
+
+&emsp; **Lớp:** 22162A
+
+&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
+
+&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
+
+&emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 đến ngày 31/12/2026
+
+<div style="width:450px;max-width:100%;margin:1.5rem auto">
 
 ![Võ Đàm Thành Luân](../static/images/avatar.jpg)
 
-</div>
-<dl style="flex:1 1 320px;margin:0;overflow-wrap:anywhere">
-<dt style="font-size:.88em;font-weight:600;color:#465b70">Họ và tên</dt><dd style="margin:0 0 .46rem 0">Võ Đàm Thành Luân</dd>
-<dt style="font-size:.88em;font-weight:600;color:#465b70">Trường</dt><dd style="margin:0 0 .46rem 0">Đại học Công nghệ Kỹ thuật TP.HCM</dd>
-<dt style="font-size:.88em;font-weight:600;color:#465b70">Ngành</dt><dd style="margin:0 0 .46rem 0">An toàn thông tin</dd>
-<dt style="font-size:.88em;font-weight:600;color:#465b70">Lớp</dt><dd style="margin:0 0 .46rem 0">22162A</dd>
-<dt style="font-size:.88em;font-weight:600;color:#465b70">Công ty thực tập</dt><dd style="margin:0 0 .46rem 0">Công ty TNHH Amazon Web Services Viet Nam</dd>
-<dt style="font-size:.88em;font-weight:600;color:#465b70">Vị trí thực tập</dt><dd style="margin:0 0 .46rem 0">Workforce Bootcamp - First Cloud AI Journey</dd>
-<dt style="font-size:.88em;font-weight:600;color:#465b70">Thời gian thực tập</dt><dd style="margin:0 0 .46rem 0">Từ ngày 01/10/2026 đến ngày 31/12/2026</dd>
-<dt style="font-size:.88em;font-weight:600;color:#465b70">Email</dt><dd style="margin:0 0 .46rem 0">thanhluanvodam7@gmail.com</dd>
-<dt style="font-size:.88em;font-weight:600;color:#465b70">Số điện thoại</dt><dd style="margin:0 0 .46rem 0">0866473785</dd>
-</dl>
 </div>
 
 ### Nội dung báo cáo

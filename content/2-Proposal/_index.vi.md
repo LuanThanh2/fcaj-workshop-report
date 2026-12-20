@@ -140,3 +140,10 @@ Ngày 20/12/2026, nhóm triển khai năm microservice trên Amazon EKS với m�
 | Gửi sự kiện | Số tin khả dụng ước tính trên SQS tăng từ 0 lên 1. Nhóm chưa kiểm tra nội dung tin. |
 
 Ưu tiên tiếp theo là kiểm chứng khả năng triển khai lại và cập nhật độc lập. Nhóm cần dựng lại môi trường từ mã cấu hình, dự phòng chỗ cho Pod mới, thử thay phiên bản UI và chạy lại giao dịch qua ALB. Trong lúc cập nhật UI, nhóm sẽ theo dõi lỗi HTTP và đối chiếu phiên bản của bốn dịch vụ còn lại.
+
+#### Đội ngũ thực hiện
+
+| Họ và tên | Email |
+| --- | --- |
+| Võ Đàm Thành Luân | <thanhluanvodam7@gmail.com> |
+| Cao Cự Giang | <tigiang2004@gmail.com> |
